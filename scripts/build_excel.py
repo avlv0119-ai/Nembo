@@ -53,15 +53,16 @@ rows = [
     ("Hojas", None),
     ("Indicadores 2027", "Metas por área. Cada trimestre se captura el resultado real y el avance y el estado se calculan solos."),
     ("Calendario 2027", "Hitos del año: contrataciones, revisiones, metas y eventos. La línea de tiempo se colorea sola por mes."),
+    ("Proyectos", "Proyectos de los comedores (barras y arco publicitario) y la mudanza a oficina, con su estado y una alerta si se atrasan."),
     ("Equipo", "Equipo actual (según la prenómina de Celioh) y los puestos nuevos de 2027, con su fecha de ingreso prevista."),
     ("Cómo se llena", None),
     ("Celdas crema", "Son las únicas que se editan: punto de partida 2026, metas y resultados por trimestre."),
     ("Celdas blancas", "Tienen fórmulas. No hace falta tocarlas."),
-    ("Ejemplo de captura", "Marcas activas · T1 = 15 · T2 = 16 → el acumulado toma el último dato (16) y lo compara contra la meta de 20."),
+    ("Ejemplo de captura", "Empresas directas · T1 = 9 · T2 = 12 → el acumulado toma el último dato (12) y lo compara contra la meta de 14."),
     ("Tipo de cálculo", "Suma: se suman los trimestres (p. ej., diseños). Promedio: se promedian (p. ej., % a tiempo). Último: cuenta el dato más reciente (p. ej., plantilla)."),
     ("Estado", "Cumplida ≥ 100 % · En camino ≥ 80 % · En riesgo < 80 %. En los indicadores tipo Suma se compara contra la meta proporcional a los trimestres capturados."),
     ("Fuentes", None),
-    ("Punto de partida público", "nembo.com.mx (consultado el 14 dic 2026): 1000+ diseños, 6+ eventos y 14 marcas activas, acumulados desde 2024."),
+    ("Punto de partida", "nembo.com.mx (consultado el 14 dic 2026): 1000+ diseños y 6+ eventos desde 2024. Dirección: 8 empresas directas y 14 clientes que llegan por KuNalé."),
     ("Equipo", "Prenómina de Celioh, del 4 al 10 dic 2026. Solo se tomaron nombres, puestos y áreas."),
     ("Metas", "Propuesta de Claude para discutir en la sesión de arranque. Ninguna meta está aprobada."),
     ("Tipografía", "Manrope, Bricolage Grotesque y DM Mono (Google Fonts). Si no están instaladas, Excel usará otra fuente; los datos no cambian."),
@@ -94,16 +95,28 @@ for i, w in enumerate(widths): ws.column_dimensions[L(2 + i)].width = w
 # (área, indicador, unidad, mejor, tipo, partida, meta(valor o fórmula con {P}), resp, nota)
 G = "{P}"  # celda de partida 2026 en la misma fila
 inds = [
-    ("Ingresos y clientes", "Facturación anual", "MXN", "Mayor", "Suma", None, "=IF({P}=\"\",\"\",{P}*(1+$D$29))",
-     "Víctor Leal", "Meta = partida 2026 × (1 + crecimiento). Supuesto de crecimiento en D29. Falta capturar la facturación 2026."),
-    ("Ingresos y clientes", "Marcas activas", "marcas", "Mayor", "Último", 14, 20,
-     "Víctor Leal", "Partida: nembo.com.mx (14 marcas activas). Meta propuesta: +6 marcas, de la mano del nuevo ejecutivo de cuentas."),
-    ("Ingresos y clientes", "Clientes nuevos", "clientes", "Mayor", "Suma", None, 8,
-     "Ejecutivo de cuentas", "Propuesta: 2 por trimestre, a partir del ingreso de cuentas / ventas."),
+    ("Ingresos y clientes", "Facturación anual", "MXN", "Mayor", "Suma", None, "=IF({P}=\"\",\"\",{P}*(1+{SG}))",
+     "Víctor Leal", "Meta = partida 2026 × (1 + crecimiento). Supuesto de crecimiento abajo. Falta capturar la facturación 2026."),
+    ("Ingresos y clientes", "Empresas con las que trabajamos directo", "empresas", "Mayor", "Último", 8, 14,
+     "Ejecutivo de cuentas", "Partida: 8 empresas directas (TRMX, Aisin, KuNalé, Kuma, Compadres de Parrilla, Soñadores Teatro, Ayma y Weldu). Meta propuesta: +6."),
+    ("Ingresos y clientes", "Clientes nuevos directos", "clientes", "Mayor", "Suma", None, 6,
+     "Ejecutivo de cuentas", "Empresas que nos contratan por primera vez sin pasar por KuNalé. Propuesta: 2 por trimestre desde marzo."),
+    ("Ingresos y clientes", "Clientes a través de KuNalé", "clientes", "Mayor", "Último", 14, 14,
+     "Víctor Leal", "Partida: 14 clientes que llegan por KuNalé (dato de dirección). Meta: conservarlos todos."),
     ("Ingresos y clientes", "Clientes que vuelven a contratar", "%", "Mayor", "Promedio", None, 0.6,
      "Ejecutivo de cuentas", "Porcentaje de clientes de 2026 que contratan de nuevo en 2027."),
-    ("Ingresos y clientes", "Ticket promedio por proyecto", "MXN", "Mayor", "Promedio", None, "=IF({P}=\"\",\"\",{P}*(1+$D$30))",
-     "Víctor Leal", "Meta = partida 2026 × (1 + aumento de ticket). Supuesto en D30."),
+    ("Ingresos y clientes", "Ticket promedio por proyecto", "MXN", "Mayor", "Promedio", None, "=IF({P}=\"\",\"\",{P}*(1+{ST}))",
+     "Víctor Leal", "Meta = partida 2026 × (1 + aumento de ticket). Supuesto abajo."),
+    ("Portafolio y ventas", "Propuestas enviadas a empresas nuevas", "propuestas", "Mayor", "Suma", None, 48,
+     "Ejecutivo de cuentas", "Propuesta: 4 al mes. Cada propuesta lleva ejemplos del portafolio."),
+    ("Portafolio y ventas", "Casos de estudio publicados en el sitio", "casos", "Mayor", "Suma", None, 4,
+     "Emilio de los Santos", "Uno por trimestre: barras de comedores, arco publicitario y otros proyectos 2027."),
+    ("Portafolio y ventas", "Reseñas nuevas en Google", "reseñas", "Mayor", "Suma", None, 10,
+     "Ejecutivo de cuentas", "Pedir reseña al entregar cada proyecto."),
+    ("Portafolio y ventas", "Publicaciones en redes sociales", "publicaciones", "Mayor", "Suma", None, 144,
+     "Emilio de los Santos", "Propuesta: 3 por semana, con trabajos reales del portafolio."),
+    ("Proyectos", "Proyectos de comedores entregados", "proyectos", "Mayor", "Suma", None, 4,
+     "Alan Soria", "Arco publicitario C1, barra C1 parte 1, barra C1 parte 2 y barra C2. Ver hoja Proyectos."),
     ("Producción", "Diseños entregados", "diseños", "Mayor", "Suma", None, 700,
      "Alan Soria", "El sitio reporta 1000+ diseños acumulados desde 2024 (≈500 al año). Meta propuesta: 700 en 2027."),
     ("Producción", "Eventos corporativos producidos", "eventos", "Mayor", "Suma", None, 8,
@@ -114,7 +127,7 @@ inds = [
      "Alan Soria", "Proyectos entregados en la fecha acordada ÷ proyectos entregados."),
     ("Equipo", "Contrataciones del plan", "personas", "Mayor", "Suma", 0, 3,
      "Víctor Leal", "Cuentas / ventas, producción audiovisual, software y web. Ver hoja Equipo."),
-    ("Equipo", "Plantilla al cierre", "personas", "Mayor", "Último", 7, "={P}+H16",
+    ("Equipo", "Plantilla al cierre", "personas", "Mayor", "Último", 7, "={P}+{CONTR}",
      "Víctor Leal", "Partida: 7 personas en la prenómina de Celioh. Meta = plantilla actual + contrataciones."),
     ("Equipo", "Horas de capacitación por persona", "horas", "Mayor", "Suma", None, 20,
      "Alan Soria", "Propuesta: 2 capacitaciones de equipo al año (febrero y agosto)."),
@@ -122,8 +135,13 @@ inds = [
      "Víctor Leal", "Días con checada ÷ días programados. En la prenómina del 4 al 10 dic 2026 no hubo checadas."),
     ("Equipo", "Rotación", "%", "Menor", "Último", None, 0.1,
      "Víctor Leal", "Bajas en el año ÷ plantilla promedio. Menos es mejor."),
+    ("Equipo", "Oficina propia", "oficina", "Mayor", "Último", 0, 1,
+     "Víctor Leal", "Buscar en mayo, elegir en julio y mudarnos el 1 de octubre (fechas propuestas)."),
 ]
 start = HR + 1
+END = start + len(inds) - 1
+SUP_G, SUP_T = END + 4, END + 5
+CONTR_ROW = start + [k for k, x in enumerate(inds) if x[1] == "Contrataciones del plan"][0]
 dv_tipo = DataValidation(type="list", formula1='"Suma,Promedio,Último"', allow_blank=False)
 dv_dir = DataValidation(type="list", formula1='"Mayor,Menor"', allow_blank=False)
 ws.add_data_validation(dv_tipo); ws.add_data_validation(dv_dir)
@@ -131,8 +149,9 @@ prev_area = None
 for i, (area, ind, unit, mejor, tipo, partida, meta, resp, nota) in enumerate(inds):
     r = start + i
     P = f"G{r}"
-    vals = [area if area != prev_area else "", ind, unit, mejor, tipo, partida,
-            meta.replace("{P}", P) if isinstance(meta, str) else meta]
+    if isinstance(meta, str):
+        meta = meta.replace("{P}", P).replace("{SG}", f"$D${SUP_G}").replace("{ST}", f"$D${SUP_T}").replace("{CONTR}", f"H{CONTR_ROW}")
+    vals = [area if area != prev_area else "", ind, unit, mejor, tipo, partida, meta]
     prev_area = area
     for j, v in enumerate(vals):
         c = ws.cell(r, 2 + j, v); c.font = f(10, j == 1 or (j == 0), INK if j else ACCENT)
@@ -169,20 +188,17 @@ ws.conditional_formatting.add(rng, CellIsRule(operator="equal", formula=['"Sin d
 ws.conditional_formatting.add(f"O{start}:O{end}", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color=ACCENT))
 
 # Supuestos
-sr = end + 3  # 23
 sup = [("Crecimiento de facturación 2027", 0.30, "Propuesta: +30 % sobre 2026, apoyado en 3 contrataciones y en la venta activa."),
        ("Aumento de ticket promedio", 0.15, "Propuesta: +15 % al vender paquetes (branding + video + impresión).")]
-# Ajusta a filas 29 y 30 usadas por las fórmulas
-assert sr + 1 <= 29
 for k, (lab, v, n) in enumerate(sup):
-    rr = 29 + k
+    rr = SUP_G + k
     ws.merge_cells(start_row=rr, start_column=2, end_row=rr, end_column=3)
     ws.cell(rr, 2, lab).font = f(10, True)
     c = ws.cell(rr, 4, v); c.number_format = "0%"; c.fill = INPUT; c.font = f(10, True)
     ws.cell(rr, 5, n).font = f(10, color=INK2)
     for col in (2, 3, 4): ws.cell(rr, col).border = line
-ws.cell(29, 4).comment = Comment("Supuesto propuesto por Claude, por validar con dirección.", "Plan 2027")
-ws.cell(28, 2, "SUPUESTOS · POR VALIDAR").font = f(9, True, ACCENT, MONO)
+ws.cell(SUP_G, 4).comment = Comment("Supuesto propuesto por Claude, por validar con dirección.", "Plan 2027")
+ws.cell(SUP_G - 1, 2, "SUPUESTOS · POR VALIDAR").font = f(9, True, ACCENT, MONO)
 ws.freeze_panes = ws.cell(start, 4)
 
 # --------------------------------------------------------------- Calendario
@@ -197,26 +213,36 @@ for m, name in enumerate(months):
     c.alignment = Alignment(horizontal="center", vertical="center")
     ws.column_dimensions[L(8 + m)].width = 6.5
     ws.cell(5, 8 + m, m + 1).font = f(1, color=PAPER)  # número de mes (oculto) para la fórmula
-for k, w in zip("BCDEFG", [12, 10, 50, 14, 22, 2]): ws.column_dimensions[k].width = w
+for k, w in zip("BCDEFG", [12, 10, 60, 14, 22, 2]): ws.column_dimensions[k].width = w
 D = dt.date
 hitos = [
     (D(2027, 1, 11), "Arranque 2027: presentación del plan al equipo", "Revisión", "Víctor Leal"),
     (D(2027, 1, 15), "Todo el equipo checa en Celioh", "Meta", "Víctor Leal"),
+    (D(2027, 1, 22), "Entrega: arco publicitario del Comedor 1", "Proyecto", "Mariel Garza"),
+    (D(2027, 1, 29), "Entrega: restauración de la barra del Comedor 1 · parte 1", "Proyecto", "Alan Soria"),
     (D(2027, 1, 29), "Publicar vacante: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
     (D(2027, 2, 12), "Capacitación de equipo · 1er semestre", "Equipo", "Alan Soria"),
     (D(2027, 3, 1), "Ingreso: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
+    (D(2027, 3, 26), "Publicar caso de estudio 1 en el sitio", "Meta", "Emilio de los Santos"),
+    (D(2027, 3, 31), "Entrega: barra del Comedor 1 (parte 2) y barra del Comedor 2", "Proyecto", "Alan Soria"),
     (D(2027, 4, 9), "Revisión de indicadores T1", "Revisión", "Víctor Leal"),
     (D(2027, 4, 16), "Publicar vacante: producción audiovisual", "Contratación", "Víctor Leal"),
+    (D(2027, 5, 14), "Empezar la búsqueda de oficinas", "Meta", "Víctor Leal"),
     (D(2027, 6, 1), "Ingreso: producción audiovisual", "Contratación", "Víctor Leal"),
+    (D(2027, 6, 25), "Publicar caso de estudio 2 en el sitio", "Meta", "Emilio de los Santos"),
     (D(2027, 7, 9), "Revisión de medio año (T2) y ajuste de metas", "Revisión", "Víctor Leal"),
     (D(2027, 7, 16), "Publicar vacante: software y web", "Contratación", "Víctor Leal"),
+    (D(2027, 7, 30), "Elegir y apartar la oficina", "Meta", "Víctor Leal"),
     (D(2027, 8, 13), "Capacitación de equipo · 2º semestre", "Equipo", "Alan Soria"),
     (D(2027, 9, 1), "Ingreso: software y web", "Contratación", "Víctor Leal"),
+    (D(2027, 9, 24), "Publicar caso de estudio 3 en el sitio", "Meta", "Emilio de los Santos"),
+    (D(2027, 10, 1), "Mudanza a la oficina nueva", "Meta", "Víctor Leal"),
     (D(2027, 10, 8), "Revisión de indicadores T3", "Revisión", "Víctor Leal"),
     (D(2027, 11, 12), "Planeación 2028", "Meta", "Víctor Leal"),
+    (D(2027, 12, 3), "Publicar caso de estudio 4 en el sitio", "Meta", "Emilio de los Santos"),
     (D(2027, 12, 10), "Cierre de año: resultados 2027 y portafolio actualizado", "Revisión", "Víctor Leal"),
 ]
-dv_t = DataValidation(type="list", formula1='"Contratación,Revisión,Meta,Equipo,Evento"')
+dv_t = DataValidation(type="list", formula1='"Proyecto,Contratación,Revisión,Meta,Equipo"')
 ws.add_data_validation(dv_t)
 cs = 7
 for i, (d, h, t, resp) in enumerate(hitos):
@@ -241,7 +267,7 @@ for r in range(cs + len(hitos), cs + len(hitos) + extra):
     ws.cell(r, 2).number_format = "[$-080A]dd mmm"; dv_t.add(ws.cell(r, 5))
 cend = cs + len(hitos) + extra - 1
 grid = f"H{cs}:S{cend}"
-colors = {"Contratación": ACCENT, "Revisión": CLOUD, "Meta": GOLD, "Equipo": INK2, "Evento": "C9A24A"}
+colors = {"Proyecto": ACCENT, "Contratación": INK, "Revisión": CLOUD, "Meta": GOLD, "Equipo": "9AA0A4"}
 for t, col in colors.items():
     ws.conditional_formatting.add(grid, FormulaRule(
         formula=[f'AND($B{cs}<>"",MONTH($B{cs})=H$5,$E{cs}="{t}")'], fill=fill(col), stopIfTrue=True))
@@ -260,6 +286,8 @@ title(ws, "03 · Equipo", "Quiénes somos y quiénes llegan.",
 ecols = ["Nombre", "Puesto", "Área", "Reporta a", "Estado", "Ingreso previsto"]
 header(ws, 6, 2, ecols)
 for k, w in zip("BCDEFG", [32, 44, 30, 28, 14, 16]): ws.column_dimensions[k].width = w
+def hito_row(txt):
+    return cs + [k for k, h in enumerate(hitos) if h[1] == txt][0]
 team = [
     ("Víctor Alfonso Leal Vélez", "Dueño", "Dirección", "—", "Actual", None),
     ("Alan Eliud Soria", "Gerente de Diseño Industrial", "Diseño Industrial", "Víctor Alfonso Leal Vélez", "Actual", None),
@@ -268,9 +296,9 @@ team = [
     ("Montserrat Hernández García", "Diseñadora gráfica y editora de video", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None),
     ("Emilio de los Santos Robledo", "Diseñador gráfico y community manager", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None),
     ("Mariel Garza Ramos", "Especialista en decoración y montaje en sitio", "Decoración y Montaje", "Víctor Alfonso Leal Vélez", "Actual", None),
-    ("Por contratar", "Ejecutivo de cuentas / ventas", "Cuentas y Ventas", "Víctor Alfonso Leal Vélez", "Vacante 2027", "='Calendario 2027'!B11"),
-    ("Por contratar", "Productor audiovisual", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Vacante 2027", "='Calendario 2027'!B14"),
-    ("Por contratar", "Desarrollador de software y web", "Software y Web", "Víctor Alfonso Leal Vélez", "Vacante 2027", "='Calendario 2027'!B18"),
+    ("Por contratar", "Ejecutivo de cuentas / ventas", "Cuentas y Ventas", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: ejecutivo de cuentas / ventas')}"),
+    ("Por contratar", "Productor audiovisual", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: producción audiovisual')}"),
+    ("Por contratar", "Desarrollador de software y web", "Software y Web", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: software y web')}"),
 ]
 for i, row in enumerate(team):
     r = 7 + i
@@ -292,6 +320,40 @@ for k, (lab, fm) in enumerate([("Equipo actual", '=COUNTIF(F7:F16,"Actual")'),
     c = ws.cell(19 + k, 3, fm); c.font = f(14, True, INK, DISPLAY); c.alignment = Alignment(horizontal="left", indent=1)
     for col in (2, 3): ws.cell(19 + k, col).border = line
 ws.cell(23, 2, "Las fechas de ingreso vienen del Calendario 2027 (texto verde = vínculo a otra hoja).").font = f(9, color=MUTED, italic=True)
+
+# ---------------------------------------------------------------- Proyectos
+ws = wb.create_sheet("Proyectos", 3)
+title(ws, "03 · Proyectos", "Proyectos de trabajo 2027.",
+      "Fechas de inicio aproximadas, por confirmar. La alerta se enciende sola si pasa la fecha de entrega y el proyecto no está entregado.")
+pcols = ["Proyecto", "Lugar", "Inicio", "Entrega", "Responsable", "Estado", "Alerta", "Nota"]
+header(ws, 6, 2, pcols)
+for k, w in zip("BCDEFGHI", [46, 16, 13, 13, 22, 14, 14, 50]): ws.column_dimensions[k].width = w
+proys = [
+    ("Restauración de la barra · parte 1", "Comedor 1", D(2026, 12, 21), D(2027, 1, 29), "Alan Soria", "En curso", "Arranca a finales de diciembre de 2026."),
+    ("Arco publicitario", "Comedor 1", D(2026, 12, 21), D(2027, 1, 22), "Mariel Garza", "En curso", "Entrega en enero de 2027."),
+    ("Restauración de la barra · parte 2", "Comedor 1", D(2027, 2, 1), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
+    ("Barra nueva", "Comedor 2", D(2027, 1, 11), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
+    ("Búsqueda de oficinas y mudanza", "NEMBO", D(2027, 5, 14), D(2027, 10, 1), "Víctor Leal", "Por iniciar", "Buscar en mayo, elegir en julio, mudarnos en octubre (propuesta)."),
+]
+dv_e = DataValidation(type="list", formula1='"Por iniciar,En curso,Entregado,Pausado"')
+ws.add_data_validation(dv_e)
+for i, (pr, lug, ini, ent, resp, est, nota) in enumerate(proys):
+    r = 7 + i
+    for col, v in ((2, pr), (3, lug), (4, ini), (5, ent), (6, resp), (7, est), (9, nota)):
+        c = ws.cell(r, col, v); c.font = f(10, col == 2, INK if col == 2 else INK2)
+        if col in (2, 3, 4, 5, 6, 7): c.fill = INPUT
+    for col in (4, 5): ws.cell(r, col).number_format = "[$-080A]dd mmm yyyy"
+    ws.cell(r, 8, f'=IF(G{r}="Entregado","Entregado",IF(TODAY()>E{r},"Atrasado","A tiempo"))').font = f(10, True)
+    dv_e.add(ws.cell(r, 7))
+    for col in range(2, 10):
+        ws.cell(r, col).border = line
+        ws.cell(r, col).alignment = Alignment(vertical="center", indent=1, wrap_text=col == 9)
+    ws.row_dimensions[r].height = 28
+pe = 7 + len(proys) - 1
+ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"Atrasado"'], fill=fill(RISK), font=Font(name=BODY, bold=True, color="8A1F1F")))
+ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"A tiempo"'], fill=fill(ACC_SOFT), font=Font(name=BODY, bold=True, color="005E70")))
+ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"Entregado"'], fill=fill(SURF2), font=Font(name=BODY, bold=True, color=INK2)))
+ws.cell(pe + 2, 2, "«Comedor 1» y «Comedor 2» como los nombró dirección. Fechas exactas de inicio y entrega por confirmar.").font = f(9, color=MUTED, italic=True)
 
 for s in wb.worksheets:
     s.sheet_properties.tabColor = INK if s.title != "Léeme" else ACCENT
