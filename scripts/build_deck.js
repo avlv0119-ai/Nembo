@@ -150,10 +150,10 @@ pres.addSection({ title: "Apertura" });
   const rows = [
     ["Apertura", "1–5", ["full", "full", "half"]],
     ["01 · Dónde estamos", "6–11", ["full", "full", "half"]],
-    ["02 · Hacia dónde vamos", "12–18", ["full", "full", "none"]],
-    ["03 · Cómo lo hacemos", "19–32", ["full", "full", "half"]],
-    ["Decisiones", "33", ["half", "full", "none"]],
-    ["Cierre", "34–35", ["full", "full", "half"]],
+    ["02 · Hacia dónde vamos", "12–19", ["full", "full", "none"]],
+    ["03 · Cómo lo hacemos", "20–34", ["full", "full", "half"]],
+    ["Decisiones", "35", ["half", "full", "none"]],
+    ["Cierre", "36–37", ["full", "full", "half"]],
   ];
   const cols = ["Equipo", "Socios", "Clientes"];
   const y0 = CT, rowH = 0.5, cx = [7.4, 9.2, 11.0];
@@ -189,7 +189,7 @@ pres.addSection({ title: "Apertura" });
   const items = [
     ["14", "empresas directas", "Más clientes", "Hoy trabajamos directo con 8. Queremos 14, sin perder a los 14 clientes de KuNalé.", ACCENT],
     ["700", "diseños en el año", "Más y a tiempo", "Además: 24 videos, 8 eventos y los comedores de KuNalé listos antes de abril.", WHITE],
-    ["10", "personas en el equipo", "Más equipo", "Hoy somos 7. Contratamos a 3 y nos mudamos a una oficina propia.", INK],
+    ["10", "personas en el equipo", "Más equipo", "Hoy somos 7. Registramos a NEMBO, damos de alta a todos y contratamos a 3.", INK],
   ];
   const cw = (CW_ - 0.48) / 3, ch = CB - CT;
   items.forEach((it, i) => {
@@ -327,7 +327,7 @@ divider("01 · Dónde estamos", "01", "Dónde estamos.", "Lo que hemos logrado d
     ["El video depende de diseño.", "Quien diseña también graba y edita, y eso le quita tiempo para diseñar."],
     ["No hay quien programe.", "Hoy Víctor, además de dirigir, da soporte y mantenimiento a la página web."],
     ["No medimos lo que hacemos.", "Sin números claros no sabemos si vamos bien. Nadie checa entrada en Celioh."],
-    ["No tenemos oficina propia.", "Necesitamos un lugar para trabajar juntos y recibir a los clientes."],
+    ["No estamos en regla.", "NEMBO no está registrada, los chicos no están dados de alta y no tenemos oficina."],
   ];
   const gap = 0.24, cw = (CW_ - 2 * gap) / 3, ch = (CB - CT - gap) / 2;
   p.forEach((it, i) => {
@@ -365,7 +365,7 @@ const metaSlide = (eyebrow, title, lead, color, rows, foot, notes) => {
   s.addNotes(notes);
 };
 
-metaSlide("02 · Metas · 1 de 5", "Meta 1: más clientes.", "Queremos más empresas que nos contraten directo, sin descuidar a las que ya están.", ACCENT, [
+metaSlide("02 · Metas · 1 de 6", "Meta 1: más clientes.", "Queremos más empresas que nos contraten directo, sin descuidar a las que ya están.", ACCENT, [
   ["Empresas directas", "Empresas que nos contratan a nosotros, sin pasar por KuNalé.", "8", "14"],
   ["Clientes nuevos", "Empresas que nos contratan por primera vez. Son 2 cada 3 meses.", "—", "6"],
   ["Clientes de KuNalé", "Los clientes que nos llegan por KuNalé. Queremos que ninguno se vaya.", "14", "14"],
@@ -374,7 +374,7 @@ metaSlide("02 · Metas · 1 de 5", "Meta 1: más clientes.", "Queremos más empr
 ], "«—» = TODAVÍA NO TENEMOS EL DATO DE 2026. METAS PROPUESTAS, POR VALIDAR.",
 "Ingresos y clientes. Ocho empresas directas hoy; los 14 clientes de KuNalé se cuentan aparte. La meta de dinero depende de la facturación 2026, que falta capturar.");
 
-metaSlide("02 · Metas · 2 de 5", "Meta 2: hacer más y a tiempo.", "Queremos entregar más trabajos sin bajar la calidad y cumpliendo las fechas.", INK, [
+metaSlide("02 · Metas · 2 de 6", "Meta 2: hacer más y a tiempo.", "Queremos entregar más trabajos sin bajar la calidad y cumpliendo las fechas.", INK, [
   ["Menús", "Menús que hacemos cada semana, todas las semanas, sin fallar.", "23–26", "23–26"],
   ["Diseños", "Otros diseños en el año, sin contar los menús. Hoy, unos 500.", "≈500", "700"],
   ["Videos", "Cuántos videos entregamos. Son 2 al mes.", "—", "24"],
@@ -383,7 +383,7 @@ metaSlide("02 · Metas · 2 de 5", "Meta 2: hacer más y a tiempo.", "Queremos e
 ], "«6+» Y «≈500» SALEN DE LO ACUMULADO DESDE 2024 EN NEMBO.COM.MX. METAS PROPUESTAS, POR VALIDAR.",
 "Producción. Los menús son trabajo fijo: de 23 a 26 cada semana (unos 1,200 al año). Los 700 diseños no incluyen los menús.");
 
-metaSlide("02 · Metas · 3 de 5", "Meta 3: un equipo más fuerte.", "Más manos, mejor preparadas, checando en Celioh y con oficina propia.", GOLD, [
+metaSlide("02 · Metas · 3 de 6", "Meta 3: un equipo más fuerte.", "Más manos, mejor preparadas, checando en Celioh y con oficina propia.", GOLD, [
   ["Personas nuevas", "Contratamos 3: una en marzo, otra en junio y otra en septiembre.", "0", "3"],
   ["Equipo total", "Cuántas personas trabajan en NEMBO al cerrar el año.", "7", "10"],
   ["Capacitación", "Horas de cursos o talleres para cada persona en el año.", "—", "20 h"],
@@ -392,7 +392,7 @@ metaSlide("02 · Metas · 3 de 5", "Meta 3: un equipo más fuerte.", "Más manos
 ], "METAS PROPUESTAS, POR VALIDAR. DETALLE COMPLETO EN EL EXCEL DEL PLAN.",
 "Equipo. La asistencia hoy es 0 porque en la prenómina de diciembre nadie checó en Celioh.");
 
-metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nuestro trabajo para que más empresas nos busquen y nos contraten.", CLOUD, [
+metaSlide("02 · Metas · 4 de 6", "Meta 4: que nos conozcan más.", "Mostrar nuestro trabajo para que más empresas nos busquen y nos contraten.", CLOUD, [
   ["Propuestas", "Enviar propuestas a empresas nuevas: 4 cada mes.", "—", "48"],
   ["Casos en el sitio web", "Subir un trabajo terminado, con fotos, cada 3 meses.", "—", "4"],
   ["Reseñas en Google", "Pedir a cada cliente que escriba su opinión al terminar.", "—", "10"],
@@ -402,7 +402,7 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
 
 // 17 · Proyectos de los comedores (por fases y semanas)
 {
-  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: los comedores de KuNalé.", "Fases cortas: nunca más de 3 personas a la vez, porque los menús no paran.");
+  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 6", "Meta 5: los comedores de KuNalé.", "Fases cortas: nunca más de 3 personas a la vez, porque los menús no paran.");
   const D0 = Date.UTC(2026, 11, 14); // lunes 14 dic 2026 (semana actual)
   const day = (y, m, d) => (Date.UTC(y, m - 1, d) - D0) / 86400000;
   const NW = 16, top = CT, gh = 3.85, lw = 3.4, gx = MX + lw + 0.25, gw = W - MX - 0.2 - gx, ww = gw / NW;
@@ -465,7 +465,32 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
   s.addNotes("Arranque real (dic 2026): Ricardo diseña el arco, que se va a imprimir; Alan y Fernando diseñan la barra y dan seguimiento; Emilio hace los menús. Resto propuesto: arco impresión con seguimiento de Ricardo (11–13 ene), instalación Mariel y Alan (14–15 ene). Barra C1 parte 1: diseño Alan y Fernando (14–23 dic), taller Fernando y Ricardo (18–27 ene), instalación Mariel (28–29 ene). Barra C2: diseño Alan (1–5 feb), taller Fernando y Ricardo (8–26 feb), instalación Mariel y Fernando (15–19 mar). Barra C1 parte 2: diseño Alan (8–12 feb), taller Fernando y Ricardo (1–12 mar), instalación Mariel y Ricardo (22–26 mar). Las barras se hacen una tras otra, no al mismo tiempo. Detalle editable en la hoja Comedores KuNalé del Excel.");
 }
 
-// 18 · Gráfica
+// 18 · Meta 6: en regla
+{
+  const s = content("02 · Hacia dónde vamos", "02 · Metas · 6 de 6", "Meta 6: NEMBO en regla.", "Este año registramos a NEMBO como empresa y damos de alta a todo el equipo.");
+  const parts = [
+    ["Registrar a NEMBO", "Para que NEMBO exista como empresa ante la ley.", [["29 ENE", "Elegir con un contador cómo registrarla."], ["26 FEB", "Hacer el registro de NEMBO."]], ACCENT],
+    ["Dar de alta a los chicos", "Para que todos tengan Seguro Social.", [["01 MAR", "La persona de ventas entra ya dada de alta."], ["15 MAR", "Dar de alta a los 6 chicos del equipo."], ["JUN Y SEP", "Los que lleguen, dados de alta desde su primer día."]], INK],
+  ];
+  const gap = 0.24, cw = (CW_ - gap) / 2, ch = CB - CT - 0.45;
+  parts.forEach((p, i) => {
+    const x = MX + i * (cw + gap);
+    card(s, x, CT, cw, ch, WHITE, p[0]);
+    cloud(s, i === 0 ? "cloud-008FA9.png" : "cloud-1E3442.png", x + 0.35, CT + 0.3, 0.7);
+    T(s, p[0], { x: x + 1.25, y: CT + 0.25, w: cw - 1.6, h: 0.5, fontFace: HEAD, fontSize: 26, valign: "middle" });
+    T(s, p[1], { x: x + 0.35, y: CT + 0.9, w: cw - 0.7, h: 0.4, fontSize: 15, color: INK2 });
+    p[2].forEach((st, j) => {
+      const y = CT + 1.45 + j * 0.78;
+      hline(s, x + 0.35, y, cw - 0.7, "E3E4E3");
+      pill(s, x + 0.35, y + 0.2, st[0], i === 0 ? ASOFT : "E6E8EA", i === 0 ? TEAL_DK : INK, 1.25, 0.36);
+      T(s, st[1], { x: x + 1.8, y: y + 0.05, w: cw - 2.15, h: 0.68, fontSize: 16, bold: true, valign: "middle" });
+    });
+  });
+  mono(s, "FECHAS PROPUESTAS · CONFIRMAR CON UN CONTADOR · RESPONSABLE: VÍCTOR", { x: MX, y: CB - 0.3, w: CW_, h: 0.3, fontSize: 10 });
+  s.addNotes("Dirección pidió registrar a NEMBO y dar de alta a los chicos en 2027. Se propone hacerlo en el primer trimestre, antes de la primera contratación, con apoyo de un contador. Las fechas y el tipo de registro deben confirmarse con el contador.");
+}
+
+// 19 · Gráfica
 {
   const s = content("02 · Hacia dónde vamos", "02 · El equipo crece", "De 7 a 10 personas.", "Una persona nueva cada tres meses, en el orden en que más nos ayudan.");
   s.addChart(pres.charts.BAR, [{ name: "Personas en el equipo", labels: ["Hoy", "Marzo", "Junio", "Septiembre", "Diciembre"], values: [7, 8, 9, 10, 10] }], {
@@ -635,7 +660,7 @@ puesto(3, "Septiembre", "Alguien que programe.", "Su trabajo es hacer crecer Cel
 {
   const s = content("03 · Cómo lo hacemos", "03 · Calendario 2027", "El año de un vistazo.", "Lo más importante de cada trimestre. Las siguientes láminas tienen el detalle.");
   const qs = [
-    ["T1", "ENE – MAR", ["Barras y arco para KuNalé", "Llega la persona de ventas", "Todos checan en Celioh"], ACCENT],
+    ["T1", "ENE – MAR", ["Barras y arco para KuNalé", "Registro de NEMBO y altas", "Llega la persona de ventas"], ACCENT],
     ["T2", "ABR – JUN", ["Llega la persona de video", "Empezamos a buscar oficina", "Primera revisión de metas"], INK],
     ["T3", "JUL – SEP", ["Elegimos oficina", "Llega quien programa", "Ajustamos metas"], GOLD],
     ["T4", "OCT – DIC", ["Nos mudamos a la oficina", "Plan para 2028", "Cierre del año"], CLOUD],
@@ -684,18 +709,23 @@ const calDet = (n, title, lead, rows, notes) => {
   });
   s.addNotes(notes);
 };
-calDet("· T1", "De enero a marzo.", "Terminamos los comedores de KuNalé, llega la persona de ventas y empezamos a medir.", [
+calDet("· enero", "Enero.", "Arrancamos el plan, entregamos el arco y la primera parte de la barra.", [
   ["11 ene", "Arranque del plan", "Presentamos el plan al equipo y aprobamos las metas.", "Víctor", "Revisión"],
   ["15 ene", "Todos checan en Celioh", "Desde hoy todos registran entrada y salida en la app.", "Víctor", "Meta"],
-  ["22 ene", "Entrega: arco del Comedor 1", "Entregamos el arco publicitario del Comedor 1 de KuNalé.", "Mariel", "Proyecto"],
+  ["22 ene", "Entrega: arco del Comedor 1", "Entregamos el arco publicitario del Comedor 1 de KuNalé.", "Ricardo", "Proyecto"],
   ["29 ene", "Entrega: barra C1 · parte 1", "Termina la primera parte de la restauración de la barra.", "Alan", "Proyecto"],
   ["29 ene", "Vacante: ventas", "Publicamos el anuncio para buscar a la persona de ventas.", "Víctor", "Contratación"],
+  ["29 ene", "Elegir contador", "Decidimos con un contador cómo registrar a NEMBO.", "Víctor", "Meta"],
+], "Enero. El arco y la primera parte de la barra del Comedor 1 de KuNalé empiezan en diciembre de 2026.");
+calDet("· febrero y marzo", "Febrero y marzo.", "NEMBO queda registrada, damos de alta al equipo y terminamos los comedores.", [
   ["12 feb", "Capacitación", "Primer curso o taller del año para todo el equipo.", "Alan", "Equipo"],
-  ["01 mar", "Llega: ventas", "Empieza a trabajar la persona de clientes y ventas.", "Víctor", "Contratación"],
+  ["26 feb", "Registro de NEMBO", "NEMBO queda registrada como empresa.", "Víctor", "Meta"],
+  ["01 mar", "Llega: ventas", "Empieza la persona de ventas, ya dada de alta.", "Víctor", "Contratación"],
+  ["15 mar", "Altas del equipo", "Damos de alta a los 6 chicos en el Seguro Social.", "Víctor", "Equipo"],
   ["19 mar", "Entrega: barra C2", "Instalamos la barra nueva del Comedor 2 de KuNalé.", "Alan", "Proyecto"],
   ["26 mar", "Entrega: barra C1 · parte 2", "Terminamos de restaurar la barra del Comedor 1.", "Alan", "Proyecto"],
   ["26 mar", "Caso de estudio 1", "Subimos al sitio web el arco o una barra, con fotos.", "Emilio", "Meta"],
-], "Primer trimestre. El arco y la primera parte de la barra del Comedor 1 de KuNalé empiezan a finales de diciembre de 2026.");
+], "Febrero y marzo. Fechas de registro y altas propuestas; confirmar con el contador.");
 calDet("· T2", "De abril a junio.", "Primera revisión de metas, llega la persona de video y buscamos oficina.", [
   ["09 abr", "Revisión de 3 meses", "Vemos en el Excel si vamos bien con las metas.", "Víctor", "Revisión"],
   ["16 abr", "Vacante: video", "Publicamos el anuncio para buscar a la persona de video.", "Víctor", "Contratación"],
@@ -808,9 +838,9 @@ pres.addSection({ title: "Cierre" });
   const ideas = [
     "Pasar de 8 a 14 empresas directas.",
     "Terminar los comedores de KuNalé antes de abril.",
-    "Hacer 700 diseños y 24 videos, a tiempo.",
-    "Contratar a 3 personas y tener oficina propia.",
-    "Checar en Celioh y revisar cada 3 meses.",
+    "Hacer 700 diseños, 24 videos y los menús de cada semana.",
+    "Registrar a NEMBO y dar de alta a todo el equipo.",
+    "Contratar a 3, tener oficina y checar en Celioh.",
   ];
   const lw = 7.6, rh = (CB - CT) / ideas.length;
   ideas.forEach((t, i) => {
