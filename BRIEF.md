@@ -38,7 +38,14 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 - 2027: buscar oficinas (fechas propuestas: buscar en mayo, elegir en julio, mudanza el 1 de octubre) y empezar a checar en Celioh.
 
 ## Trabajo fijo
-- De 23 a 26 menús cada semana, todas las semanas. Responsable por confirmar.
+- De 23 a 26 menús cada semana, todas las semanas. Los hace Emilio.
+
+## En qué está cada quien (dic 2026)
+- Emilio: menús semanales.
+- «Cuyito»: edición para el cliente nuevo (por confirmar quién es y qué cliente).
+- Ricardo: diseño del arco del Comedor 1, que se va a imprimir.
+- Alan y Fernando: diseño de la barra y seguimiento.
+- Víctor: soporte y mantenimiento de la página web.
 
 ## Puestos nuevos 2027
 Cuentas / ventas · Producción audiovisual · Software y web

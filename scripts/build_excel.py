@@ -119,9 +119,9 @@ inds = [
     ("Proyectos", "Proyectos de comedores KuNalé entregados", "proyectos", "Mayor", "Suma", None, 4,
      "Alan Soria", "Arco publicitario C1, barra C1 parte 1, barra C1 parte 2 y barra C2. Ver hoja Proyectos."),
     ("Producción", "Menús por semana (promedio)", "menús", "Mayor", "Promedio", 23, 23,
-     "Por definir", "Trabajo fijo: hoy se hacen de 23 a 26 menús cada semana (dato de dirección). Meta: no bajar de 23."),
+     "Emilio de los Santos", "Trabajo fijo: hoy se hacen de 23 a 26 menús cada semana (dato de dirección). Meta: no bajar de 23."),
     ("Producción", "Semanas con todos los menús a tiempo", "%", "Mayor", "Promedio", None, 1,
-     "Por definir", "Semanas en que se entregaron todos los menús a tiempo ÷ semanas del trimestre. Meta: todas."),
+     "Emilio de los Santos", "Semanas en que se entregaron todos los menús a tiempo ÷ semanas del trimestre. Meta: todas."),
     ("Producción", "Diseños entregados (sin menús)", "diseños", "Mayor", "Suma", None, 700,
      "Alan Soria", "El sitio reporta 1000+ diseños acumulados desde 2024 (≈500 al año). Meta propuesta: 700 en 2027, sin contar menús."),
     ("Producción", "Eventos corporativos producidos", "eventos", "Mayor", "Suma", None, 8,
@@ -335,8 +335,8 @@ pcols = ["Proyecto", "Lugar", "Inicio", "Entrega", "Responsable", "Estado", "Ale
 header(ws, 6, 2, pcols)
 for k, w in zip("BCDEFGHI", [40, 22, 13, 13, 22, 14, 14, 50]): ws.column_dimensions[k].width = w
 proys = [
-    ("Restauración de la barra · parte 1", "KuNalé · Comedor 1", D(2027, 1, 4), D(2027, 1, 29), "Alan Soria", "Por iniciar", "Diseño del 4 al 8 de enero, taller del 18 al 27, instalación el 28 y 29 de enero."),
-    ("Arco publicitario", "KuNalé · Comedor 1", D(2026, 12, 21), D(2027, 1, 22), "Mariel Garza", "En curso", "Diseño del 21 al 23 de diciembre, taller del 11 al 13 de enero, instalación el 14 y 15. Entrega formal el 22."),
+    ("Restauración de la barra · parte 1", "KuNalé · Comedor 1", D(2026, 12, 14), D(2027, 1, 29), "Alan Soria", "En curso", "Alan y Fernando la diseñan y dan seguimiento (dic). Taller del 18 al 27 de enero, instalación el 28 y 29."),
+    ("Arco publicitario", "KuNalé · Comedor 1", D(2026, 12, 14), D(2027, 1, 22), "Ricardo López", "En curso", "Ricardo lo diseña (dic) y se manda a imprimir. Impresión del 11 al 13 de enero, instalación el 14 y 15. Entrega formal el 22."),
     ("Restauración de la barra · parte 2", "KuNalé · Comedor 1", D(2027, 2, 8), D(2027, 3, 26), "Alan Soria", "Por iniciar", "Diseño en febrero, taller del 1 al 12 de marzo, instalación del 22 al 26 de marzo."),
     ("Barra nueva", "KuNalé · Comedor 2", D(2027, 2, 1), D(2027, 3, 19), "Alan Soria", "Por iniciar", "Diseño del 1 al 5 de febrero, taller del 8 al 26 de febrero, instalación del 15 al 19 de marzo."),
     ("Búsqueda de oficinas y mudanza", "NEMBO", D(2027, 5, 14), D(2027, 10, 1), "Víctor Leal", "Por iniciar", "Buscar en mayo, elegir en julio, mudarnos en octubre (propuesta)."),
@@ -368,7 +368,7 @@ title(ws, "04 · Comedores KuNalé", "Semana por semana.",
 ccols2 = ["Proyecto", "Fase", "Inicio", "Fin", "Quién", "Personas"]
 header(ws, 7, 2, ccols2)
 for k, w in zip("BCDEFG", [28, 13, 11, 11, 20, 10]): ws.column_dimensions[k].width = w
-D0 = D(2026, 12, 21); NW = 15
+D0 = D(2026, 12, 14); NW = 16
 for wk in range(NW):
     col = 8 + wk
     ws.column_dimensions[L(col)].width = 5.2
@@ -377,10 +377,10 @@ for wk in range(NW):
     c = ws.cell(7, col, f"={L(col)}6"); c.number_format = "dd"; c.font = f(8.5, True, "FFFFFF", MONO); c.fill = fill(INK)
     c.alignment = Alignment(horizontal="center", vertical="center")
 fases = [
-    ("Arco publicitario · Comedor 1", "Diseño", D(2026, 12, 21), D(2026, 12, 23), "Montserrat", 1),
-    ("Arco publicitario · Comedor 1", "Taller", D(2027, 1, 11), D(2027, 1, 13), "Ricardo", 1),
+    ("Arco publicitario · Comedor 1", "Diseño", D(2026, 12, 14), D(2026, 12, 23), "Ricardo", 1),
+    ("Arco publicitario · Comedor 1", "Impresión", D(2027, 1, 11), D(2027, 1, 13), "Ricardo", 1),
     ("Arco publicitario · Comedor 1", "Instalación", D(2027, 1, 14), D(2027, 1, 15), "Mariel y Alan", 2),
-    ("Barra · parte 1 · Comedor 1", "Diseño", D(2027, 1, 4), D(2027, 1, 8), "Alan", 1),
+    ("Barra · parte 1 · Comedor 1", "Diseño", D(2026, 12, 14), D(2026, 12, 23), "Alan y Fernando", 2),
     ("Barra · parte 1 · Comedor 1", "Taller", D(2027, 1, 18), D(2027, 1, 27), "Fernando y Ricardo", 2),
     ("Barra · parte 1 · Comedor 1", "Instalación", D(2027, 1, 28), D(2027, 1, 29), "Mariel", 1),
     ("Barra nueva · Comedor 2", "Diseño", D(2027, 2, 1), D(2027, 2, 5), "Alan", 1),
@@ -390,7 +390,7 @@ fases = [
     ("Barra · parte 2 · Comedor 1", "Taller", D(2027, 3, 1), D(2027, 3, 12), "Fernando y Ricardo", 2),
     ("Barra · parte 2 · Comedor 1", "Instalación", D(2027, 3, 22), D(2027, 3, 26), "Mariel y Ricardo", 2),
 ]
-dv_f = DataValidation(type="list", formula1='"Diseño,Taller,Instalación"'); ws.add_data_validation(dv_f)
+dv_f = DataValidation(type="list", formula1='"Diseño,Taller,Impresión,Instalación"'); ws.add_data_validation(dv_f)
 f0 = 8
 for i, (pr, fa, ini, fin, qui, n) in enumerate(fases):
     r = f0 + i
@@ -407,7 +407,7 @@ for i, (pr, fa, ini, fin, qui, n) in enumerate(fases):
     ws.row_dimensions[r].height = 22
 fe = f0 + len(fases) - 1
 grid2 = f"H{f0}:{L(8 + NW - 1)}{fe}"
-for fa, col in (("Diseño", CLOUD), ("Taller", ACCENT), ("Instalación", INK)):
+for fa, col in (("Diseño", CLOUD), ("Taller", ACCENT), ("Impresión", ACCENT), ("Instalación", INK)):
     ws.conditional_formatting.add(grid2, FormulaRule(formula=[f'AND(H{f0}<>"",$C{f0}="{fa}")'], fill=fill(col), font=Font(name=MONO, bold=True, color="FFFFFF" if fa != "Diseño" else INK), stopIfTrue=True))
 # carga semanal
 lr2 = fe + 1

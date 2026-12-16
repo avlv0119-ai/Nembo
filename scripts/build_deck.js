@@ -325,7 +325,7 @@ divider("01 · Dónde estamos", "01", "Dónde estamos.", "Lo que hemos logrado d
     ["Casi todo llega por KuNalé.", "14 de nuestros clientes llegan por KuNalé. Si algo cambia ahí, nos afecta mucho."],
     ["Nadie se dedica a los clientes.", "Todos diseñan y, además, atienden y buscan clientes en sus ratos libres."],
     ["El video depende de diseño.", "Quien diseña también graba y edita, y eso le quita tiempo para diseñar."],
-    ["No hay quien programe.", "Celioh y las páginas web necesitan a alguien que sepa programar."],
+    ["No hay quien programe.", "Hoy Víctor, además de dirigir, da soporte y mantenimiento a la página web."],
     ["No medimos lo que hacemos.", "Sin números claros no sabemos si vamos bien. Nadie checa entrada en Celioh."],
     ["No tenemos oficina propia.", "Necesitamos un lugar para trabajar juntos y recibir a los clientes."],
   ];
@@ -403,13 +403,13 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
 // 17 · Proyectos de los comedores (por fases y semanas)
 {
   const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: los comedores de KuNalé.", "Fases cortas: nunca más de 3 personas a la vez, porque los menús no paran.");
-  const D0 = Date.UTC(2026, 11, 21); // lunes 21 dic 2026
+  const D0 = Date.UTC(2026, 11, 14); // lunes 14 dic 2026 (semana actual)
   const day = (y, m, d) => (Date.UTC(y, m - 1, d) - D0) / 86400000;
-  const NW = 15, top = CT, gh = 3.85, lw = 3.4, gx = MX + lw + 0.25, gw = W - MX - 0.2 - gx, ww = gw / NW;
+  const NW = 16, top = CT, gh = 3.85, lw = 3.4, gx = MX + lw + 0.25, gw = W - MX - 0.2 - gx, ww = gw / NW;
   const X = (dd) => gx + (dd / 7) * ww;
   card(s, MX, top, CW_, gh, WHITE, "Diagrama por semanas");
   // meses
-  [["DIC", 0, 2], ["ENE", 2, 6], ["FEB", 6, 10], ["MAR", 10, 15]].forEach(([m, a, b], i) => {
+  [["DIC", 0, 3], ["ENE", 3, 7], ["FEB", 7, 11], ["MAR", 11, 16]].forEach(([m, a, b], i) => {
     mono(s, m, { x: gx + a * ww, y: top + 0.15, w: (b - a) * ww, h: 0.25, align: "center", color: INK, fontSize: 11 });
     if (a > 0) s.addShape(pres.shapes.LINE, { x: gx + a * ww, y: top + 0.15, w: 0, h: gh - 0.3, line: { color: "D5D7D8", width: 0.75 } });
   });
@@ -418,16 +418,16 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
     const d = new Date(D0 + w * 7 * 86400000);
     mono(s, String(d.getUTCDate()), { x: gx + w * ww, y: top + 0.42, w: ww, h: 0.22, align: "center", fontSize: 9 });
   }
-  const PH = { "Diseño": CLOUD, "Taller": ACCENT, "Instalación": INK };
+  const PH = { "Diseño": CLOUD, "Taller": ACCENT, "Impresión": ACCENT, "Instalación": INK };
   const rows = [
-    ["Arco publicitario", "Comedor 1 · entrega 22 ene", [["Diseño", day(2026,12,21), day(2026,12,23)], ["Taller", day(2027,1,11), day(2027,1,13)], ["Instalación", day(2027,1,14), day(2027,1,15)]]],
-    ["Barra · parte 1", "Comedor 1 · entrega 29 ene", [["Diseño", day(2027,1,4), day(2027,1,8)], ["Taller", day(2027,1,18), day(2027,1,27)], ["Instalación", day(2027,1,28), day(2027,1,29)]]],
-    ["Barra nueva", "Comedor 2 · entrega 19 mar", [["Diseño", day(2027,2,1), day(2027,2,5)], ["Taller", day(2027,2,8), day(2027,2,26)], ["Instalación", day(2027,3,15), day(2027,3,19)]]],
-    ["Barra · parte 2", "Comedor 1 · entrega 26 mar", [["Diseño", day(2027,2,8), day(2027,2,12)], ["Taller", day(2027,3,1), day(2027,3,12)], ["Instalación", day(2027,3,22), day(2027,3,26)]]],
+    ["Arco publicitario", "Comedor 1 · entrega 22 ene", [["Diseño", day(2026,12,14), day(2026,12,23), 1], ["Impresión", day(2027,1,11), day(2027,1,13), 1], ["Instalación", day(2027,1,14), day(2027,1,15), 2]]],
+    ["Barra · parte 1", "Comedor 1 · entrega 29 ene", [["Diseño", day(2026,12,14), day(2026,12,23), 2], ["Taller", day(2027,1,18), day(2027,1,27), 2], ["Instalación", day(2027,1,28), day(2027,1,29), 1]]],
+    ["Barra nueva", "Comedor 2 · entrega 19 mar", [["Diseño", day(2027,2,1), day(2027,2,5), 1], ["Taller", day(2027,2,8), day(2027,2,26), 2], ["Instalación", day(2027,3,15), day(2027,3,19), 2]]],
+    ["Barra · parte 2", "Comedor 1 · entrega 26 mar", [["Diseño", day(2027,2,8), day(2027,2,12), 1], ["Taller", day(2027,3,1), day(2027,3,12), 2], ["Instalación", day(2027,3,22), day(2027,3,26), 2]]],
   ];
   // trabajo fijo: menús cada semana
   const m0 = top + 0.72;
-  T(s, "Menús de cada semana", { x: MX + 0.3, y: m0 + 0.04, w: lw - 0.3, h: 0.3, fontSize: 15, bold: true });
+  T(s, "Menús · Emilio", { x: MX + 0.3, y: m0 + 0.04, w: lw - 0.3, h: 0.3, fontSize: 15, bold: true });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: gx + 0.02, y: m0 + 0.06, w: gw - 0.04, h: 0.28, rectRadius: 0.08, fill: { color: GOLD }, line: { type: "none" }, objectName: "Menús semanales" });
   T(s, "23 a 26 menús todas las semanas: es trabajo fijo, no se detiene", { x: gx + 0.15, y: m0 + 0.06, w: gw - 0.3, h: 0.28, fontSize: 11.5, bold: true, color: INK, valign: "middle" });
   const r0 = m0 + 0.45, rh = 0.55;
@@ -442,8 +442,8 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
     });
   });
   // carga por semana
-  const load = [1, 0, 1, 3, 2, 3, 1, 3, 2, 2, 2, 2, 2, 2, 0];
-  const team = (w) => (w >= 10 ? 8 : 7);
+  const load = Array.from({ length: NW }, (_, w) => rows.reduce((t, r) => t + r[2].reduce((u, [, a, b, n]) => u + ((a <= w * 7 + 6 && b >= w * 7) ? n : 0), 0), 0));
+  const team = (w) => (w >= 11 ? 8 : 7);
   const ly = r0 + rows.length * rh + 0.05;
   hline(s, MX + 0.3, ly - 0.03, CW_ - 0.6, "D5D7D8");
   T(s, "Personas en comedores", { x: MX + 0.3, y: ly + 0.04, w: lw - 0.3, h: 0.3, fontSize: 13, bold: true, color: INK2 });
@@ -456,13 +456,13 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
   // leyenda
   const lgy = top + gh + 0.2;
   let lx = MX;
-  [["Menús", GOLD], ["Diseño", CLOUD], ["Taller", ACCENT], ["Instalación", INK]].forEach(([k, c]) => {
+  [["Menús", GOLD], ["Diseño", CLOUD], ["Taller o impresión", ACCENT], ["Instalación", INK]].forEach(([k, c]) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: lx, y: lgy + 0.07, w: 0.4, h: 0.2, rectRadius: 0.06, fill: { color: c }, line: { type: "none" } });
     T(s, k, { x: lx + 0.5, y: lgy, w: 3.2, h: 0.34, fontSize: 13, color: INK2, valign: "middle" });
-    lx += 1.75;
+    lx += k.length > 10 ? 2.6 : 1.6;
   });
-  mono(s, "«3/7» = 3 DE 7 PERSONAS, APARTE DE MENÚS", { x: lx + 0.2, y: lgy, w: W - MX - lx - 0.2, h: 0.34, fontSize: 9.5, valign: "middle", align: "right" });
-  s.addNotes("Propuesta por fases. Arco: diseño Montserrat (21–23 dic), taller Ricardo (11–13 ene), instalación Mariel y Alan (14–15 ene). Barra C1 parte 1: diseño Alan (4–8 ene), taller Fernando y Ricardo (18–27 ene), instalación Mariel (28–29 ene). Barra C2: diseño Alan (1–5 feb), taller Fernando y Ricardo (8–26 feb), instalación Mariel y Fernando (15–19 mar). Barra C1 parte 2: diseño Alan (8–12 feb), taller Fernando y Ricardo (1–12 mar), instalación Mariel y Ricardo (22–26 mar). Las barras se hacen una tras otra, no al mismo tiempo. Detalle editable en la hoja Comedores KuNalé del Excel.");
+  mono(s, "«3/7» = 3 DE 7 PERSONAS", { x: lx + 0.2, y: lgy, w: W - MX - lx - 0.2, h: 0.34, fontSize: 9.5, valign: "middle", align: "right" });
+  s.addNotes("Arranque real (dic 2026): Ricardo diseña el arco, que se va a imprimir; Alan y Fernando diseñan la barra y dan seguimiento; Emilio hace los menús. Resto propuesto: arco impresión con seguimiento de Ricardo (11–13 ene), instalación Mariel y Alan (14–15 ene). Barra C1 parte 1: diseño Alan y Fernando (14–23 dic), taller Fernando y Ricardo (18–27 ene), instalación Mariel (28–29 ene). Barra C2: diseño Alan (1–5 feb), taller Fernando y Ricardo (8–26 feb), instalación Mariel y Fernando (15–19 mar). Barra C1 parte 2: diseño Alan (8–12 feb), taller Fernando y Ricardo (1–12 mar), instalación Mariel y Ricardo (22–26 mar). Las barras se hacen una tras otra, no al mismo tiempo. Detalle editable en la hoja Comedores KuNalé del Excel.");
 }
 
 // 18 · Gráfica
@@ -572,7 +572,7 @@ puesto(2, "Junio", "Alguien para video.", "Su trabajo es grabar, editar y produc
   ["24 videos", "8 eventos", "9 de 10 a tiempo"], "cloud-1E3442.png",
   "Puesto: productor audiovisual. Ingreso previsto el 1 de junio; la vacante se publica el 16 de abril.");
 puesto(3, "Septiembre", "Alguien que programe.", "Su trabajo es hacer crecer Celioh y hacer las páginas web de los clientes.",
-  "Celioh y las páginas web necesitan a alguien que sepa programar, y hoy nadie en el equipo lo hace.",
+  "Hoy Víctor, además de dirigir, da soporte a la página web. Celioh y las páginas de clientes necesitan a alguien de tiempo completo.",
   ["Mejorar Celioh y corregir sus fallas.", "Hacer las páginas web de los clientes.", "Ayudar a vender Celioh a otras empresas.", "Cuidar que todo funcione bien en el celular."],
   ["Celioh", "Páginas web", "Más servicios"], "cloud-B5DFEF.png",
   "Puesto: desarrollador de software y web. Ingreso previsto el 1 de septiembre; la vacante se publica el 16 de julio.");
