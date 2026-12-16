@@ -34,6 +34,7 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 ## Proyectos de trabajo (comedores de KuNalé)
 - Finales de diciembre de 2026 a enero de 2027: restauración de la barra del Comedor 1 (parte 1) y entrega del arco publicitario del Comedor 1.
 - Enero a marzo de 2027: barra del Comedor 1 (restauración, parte 2) y barra del Comedor 2.
+- Se trabajan por fases cortas (diseño, taller, instalación) con un tope de 3 personas por semana; las barras van una tras otra. Entregas propuestas: barra C2 el 19 mar y barra C1 parte 2 el 26 mar. Detalle en la hoja «Comedores KuNalé».
 - 2027: buscar oficinas (fechas propuestas: buscar en mayo, elegir en julio, mudanza el 1 de octubre) y empezar a checar en Celioh.
 
 ## Puestos nuevos 2027

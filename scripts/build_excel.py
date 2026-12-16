@@ -53,6 +53,7 @@ rows = [
     ("Hojas", None),
     ("Indicadores 2027", "Metas por área. Cada trimestre se captura el resultado real y el avance y el estado se calculan solos."),
     ("Calendario 2027", "Hitos del año: contrataciones, revisiones, metas y eventos. La línea de tiempo se colorea sola por mes."),
+    ("Comedores KuNalé", "Las fases de cada proyecto semana por semana y cuántas personas ocupan. Se marca en dorado si pasan de 3 a la vez."),
     ("Proyectos", "Proyectos de los comedores de KuNalé (barras y arco publicitario) y la mudanza a oficina, con su estado y una alerta si se atrasan."),
     ("Equipo", "Equipo actual (según la prenómina de Celioh) y los puestos nuevos de 2027, con su fecha de ingreso prevista."),
     ("Cómo se llena", None),
@@ -224,7 +225,8 @@ hitos = [
     (D(2027, 2, 12), "Capacitación de equipo · 1er semestre", "Equipo", "Alan Soria"),
     (D(2027, 3, 1), "Ingreso: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
     (D(2027, 3, 26), "Publicar caso de estudio 1 en el sitio", "Meta", "Emilio de los Santos"),
-    (D(2027, 3, 31), "Entrega: barras de los comedores 1 y 2 (KuNalé)", "Proyecto", "Alan Soria"),
+    (D(2027, 3, 19), "Entrega: barra nueva del Comedor 2 (KuNalé)", "Proyecto", "Alan Soria"),
+    (D(2027, 3, 26), "Entrega: barra del Comedor 1 (KuNalé) · parte 2", "Proyecto", "Alan Soria"),
     (D(2027, 4, 9), "Revisión de indicadores T1", "Revisión", "Víctor Leal"),
     (D(2027, 4, 16), "Publicar vacante: producción audiovisual", "Contratación", "Víctor Leal"),
     (D(2027, 5, 14), "Empezar la búsqueda de oficinas", "Meta", "Víctor Leal"),
@@ -329,10 +331,10 @@ pcols = ["Proyecto", "Lugar", "Inicio", "Entrega", "Responsable", "Estado", "Ale
 header(ws, 6, 2, pcols)
 for k, w in zip("BCDEFGHI", [40, 22, 13, 13, 22, 14, 14, 50]): ws.column_dimensions[k].width = w
 proys = [
-    ("Restauración de la barra · parte 1", "KuNalé · Comedor 1", D(2026, 12, 21), D(2027, 1, 29), "Alan Soria", "En curso", "Arranca a finales de diciembre de 2026."),
-    ("Arco publicitario", "KuNalé · Comedor 1", D(2026, 12, 21), D(2027, 1, 22), "Mariel Garza", "En curso", "Entrega en enero de 2027."),
-    ("Restauración de la barra · parte 2", "KuNalé · Comedor 1", D(2027, 2, 1), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
-    ("Barra nueva", "KuNalé · Comedor 2", D(2027, 1, 11), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
+    ("Restauración de la barra · parte 1", "KuNalé · Comedor 1", D(2027, 1, 4), D(2027, 1, 29), "Alan Soria", "Por iniciar", "Diseño del 4 al 8 de enero, taller del 18 al 27, instalación el 28 y 29 de enero."),
+    ("Arco publicitario", "KuNalé · Comedor 1", D(2026, 12, 21), D(2027, 1, 22), "Mariel Garza", "En curso", "Diseño del 21 al 23 de diciembre, taller del 11 al 13 de enero, instalación el 14 y 15. Entrega formal el 22."),
+    ("Restauración de la barra · parte 2", "KuNalé · Comedor 1", D(2027, 2, 8), D(2027, 3, 26), "Alan Soria", "Por iniciar", "Diseño en febrero, taller del 1 al 12 de marzo, instalación del 22 al 26 de marzo."),
+    ("Barra nueva", "KuNalé · Comedor 2", D(2027, 2, 1), D(2027, 3, 19), "Alan Soria", "Por iniciar", "Diseño del 1 al 5 de febrero, taller del 8 al 26 de febrero, instalación del 15 al 19 de marzo."),
     ("Búsqueda de oficinas y mudanza", "NEMBO", D(2027, 5, 14), D(2027, 10, 1), "Víctor Leal", "Por iniciar", "Buscar en mayo, elegir en julio, mudarnos en octubre (propuesta)."),
 ]
 dv_e = DataValidation(type="list", formula1='"Por iniciar,En curso,Entregado,Pausado"')
@@ -354,6 +356,73 @@ ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=
 ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"A tiempo"'], fill=fill(ACC_SOFT), font=Font(name=BODY, bold=True, color="005E70")))
 ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"Entregado"'], fill=fill(SURF2), font=Font(name=BODY, bold=True, color=INK2)))
 ws.cell(pe + 2, 2, "Comedores 1 y 2 de KuNalé, como los nombró dirección. Fechas exactas de inicio y entrega por confirmar.").font = f(9, color=MUTED, italic=True)
+
+# ---------------------------------------------------------- Comedores KuNalé
+ws = wb.create_sheet("Comedores KuNalé", 4)
+title(ws, "04 · Comedores KuNalé", "Semana por semana.",
+      "Cada fase ocupa solo a quien aparece en «Quién». La fila «Personas ocupadas» suma por semana; azul = en el tope de 3, dorado = se pasó del tope. Fases propuestas, por validar.")
+ccols2 = ["Proyecto", "Fase", "Inicio", "Fin", "Quién", "Personas"]
+header(ws, 7, 2, ccols2)
+for k, w in zip("BCDEFG", [28, 13, 11, 11, 20, 10]): ws.column_dimensions[k].width = w
+D0 = D(2026, 12, 21); NW = 15
+for wk in range(NW):
+    col = 8 + wk
+    ws.column_dimensions[L(col)].width = 5.2
+    c = ws.cell(6, col, D0 + dt.timedelta(days=7 * wk)); c.number_format = "[$-080A]mmm"; c.font = f(8, True, MUTED, MONO)
+    c.alignment = Alignment(horizontal="center")
+    c = ws.cell(7, col, f"={L(col)}6"); c.number_format = "dd"; c.font = f(8.5, True, "FFFFFF", MONO); c.fill = fill(INK)
+    c.alignment = Alignment(horizontal="center", vertical="center")
+fases = [
+    ("Arco publicitario · Comedor 1", "Diseño", D(2026, 12, 21), D(2026, 12, 23), "Montserrat", 1),
+    ("Arco publicitario · Comedor 1", "Taller", D(2027, 1, 11), D(2027, 1, 13), "Ricardo", 1),
+    ("Arco publicitario · Comedor 1", "Instalación", D(2027, 1, 14), D(2027, 1, 15), "Mariel y Alan", 2),
+    ("Barra · parte 1 · Comedor 1", "Diseño", D(2027, 1, 4), D(2027, 1, 8), "Alan", 1),
+    ("Barra · parte 1 · Comedor 1", "Taller", D(2027, 1, 18), D(2027, 1, 27), "Fernando y Ricardo", 2),
+    ("Barra · parte 1 · Comedor 1", "Instalación", D(2027, 1, 28), D(2027, 1, 29), "Mariel", 1),
+    ("Barra nueva · Comedor 2", "Diseño", D(2027, 2, 1), D(2027, 2, 5), "Alan", 1),
+    ("Barra nueva · Comedor 2", "Taller", D(2027, 2, 8), D(2027, 2, 26), "Fernando y Ricardo", 2),
+    ("Barra nueva · Comedor 2", "Instalación", D(2027, 3, 15), D(2027, 3, 19), "Mariel y Fernando", 2),
+    ("Barra · parte 2 · Comedor 1", "Diseño", D(2027, 2, 8), D(2027, 2, 12), "Alan", 1),
+    ("Barra · parte 2 · Comedor 1", "Taller", D(2027, 3, 1), D(2027, 3, 12), "Fernando y Ricardo", 2),
+    ("Barra · parte 2 · Comedor 1", "Instalación", D(2027, 3, 22), D(2027, 3, 26), "Mariel y Ricardo", 2),
+]
+dv_f = DataValidation(type="list", formula1='"Diseño,Taller,Instalación"'); ws.add_data_validation(dv_f)
+f0 = 8
+for i, (pr, fa, ini, fin, qui, n) in enumerate(fases):
+    r = f0 + i
+    for col, v in ((2, pr), (3, fa), (4, ini), (5, fin), (6, qui), (7, n)):
+        c = ws.cell(r, col, v); c.fill = INPUT; c.font = f(10, col == 2, INK if col == 2 else INK2)
+        c.border = line; c.alignment = Alignment(vertical="center", indent=1)
+    for col in (4, 5): ws.cell(r, col).number_format = "[$-080A]dd mmm"
+    dv_f.add(ws.cell(r, 3))
+    for wk in range(NW):
+        col = 8 + wk; W_ = f"{L(col)}$6"
+        c = ws.cell(r, col, f'=IF(AND($D{r}<={W_}+6,$E{r}>={W_}),$G{r},"")')
+        c.alignment = Alignment(horizontal="center", vertical="center"); c.font = f(9, True, INK, MONO)
+        c.border = Border(bottom=thin, left=Side(style="thin", color="E4E5E6"))
+    ws.row_dimensions[r].height = 22
+fe = f0 + len(fases) - 1
+grid2 = f"H{f0}:{L(8 + NW - 1)}{fe}"
+for fa, col in (("Diseño", CLOUD), ("Taller", ACCENT), ("Instalación", INK)):
+    ws.conditional_formatting.add(grid2, FormulaRule(formula=[f'AND(H{f0}<>"",$C{f0}="{fa}")'], fill=fill(col), font=Font(name=MONO, bold=True, color="FFFFFF" if fa != "Diseño" else INK), stopIfTrue=True))
+# carga semanal
+lr2 = fe + 1
+ws.cell(lr2, 2, "Personas ocupadas").font = f(10, True)
+ws.cell(lr2 + 1, 2, "Equipo total").font = f(10, color=INK2)
+ws.cell(lr2 + 2, 2, "Máximo recomendado").font = f(10, color=INK2)
+ws.cell(lr2 + 2, 7, 3).fill = INPUT
+ws.cell(lr2 + 2, 7).font = f(10, True)
+ing = f"'Calendario 2027'!B{hito_row('Ingreso: ejecutivo de cuentas / ventas')}"
+for wk in range(NW):
+    col = 8 + wk; cl = L(col)
+    c = ws.cell(lr2, col, f"=SUM({cl}{f0}:{cl}{fe})"); c.font = f(10, True, INK, MONO); c.alignment = Alignment(horizontal="center")
+    c = ws.cell(lr2 + 1, col, f"=7+IF({cl}$6>={ing},1,0)"); c.font = f(9, color=MUTED, name=MONO); c.alignment = Alignment(horizontal="center")
+    for rr in (lr2, lr2 + 1): ws.cell(rr, col).border = line
+ws.conditional_formatting.add(f"H{lr2}:{L(8 + NW - 1)}{lr2}", FormulaRule(formula=[f"H{lr2}>$G${lr2 + 2}"], fill=fill(GOLD), font=Font(name=MONO, bold=True, color=INK)))
+ws.conditional_formatting.add(f"H{lr2}:{L(8 + NW - 1)}{lr2}", FormulaRule(formula=[f"H{lr2}=$G${lr2 + 2}"], fill=fill(CLOUD)))
+ws.conditional_formatting.add(f"H{lr2}:{L(8 + NW - 1)}{lr2}", FormulaRule(formula=[f"AND(H{lr2}>0,H{lr2}<$G${lr2 + 2})"], fill=fill(ACC_SOFT)))
+ws.cell(lr2 + 4, 2, "Si una persona aparece en dos fases de la misma semana, se cuenta dos veces: revisa la columna «Quién».").font = f(9, color=MUTED, italic=True)
+ws.freeze_panes = "H8"
 
 for s in wb.worksheets:
     s.sheet_properties.tabColor = INK if s.title != "Léeme" else ACCENT

@@ -399,39 +399,64 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
 ], "METAS PROPUESTAS, POR VALIDAR. LOS CASOS DE ESTUDIO SALEN DE LOS PROYECTOS DE 2027.",
 "Portafolio y ventas. Emilio publica los casos y las redes; la persona de ventas envía propuestas y pide reseñas.");
 
-// 17 · Proyectos de los comedores
+// 17 · Proyectos de los comedores (por fases y semanas)
 {
-  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: los comedores de KuNalé.", "Cuatro trabajos en dos comedores de KuNalé, de diciembre a marzo.");
-  const months = ["DIC 2026", "ENE 2027", "FEB 2027", "MAR 2027"];
-  const lx = MX, lw = 4.2, gx = MX + lw + 0.2, gw = W - MX - gx, mw = gw / 4, top = CT, gh = 3.3;
-  card(s, MX, top, CW_, gh, WHITE, "Diagrama de proyectos");
-  months.forEach((m, i) => {
-    mono(s, m, { x: gx + i * mw, y: top + 0.2, w: mw, h: 0.3, align: "center" });
-    if (i > 0) s.addShape(pres.shapes.LINE, { x: gx + i * mw, y: top + 0.55, w: 0, h: gh - 0.75, line: { color: "E3E4E3", width: 0.75, dashType: "dash" } });
+  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: los comedores de KuNalé.", "Fases cortas: nunca más de 3 personas a la vez. Los demás siguen con su trabajo.");
+  const D0 = Date.UTC(2026, 11, 21); // lunes 21 dic 2026
+  const day = (y, m, d) => (Date.UTC(y, m - 1, d) - D0) / 86400000;
+  const NW = 15, top = CT, gh = 3.6, lw = 3.4, gx = MX + lw + 0.25, gw = W - MX - 0.2 - gx, ww = gw / NW;
+  const X = (dd) => gx + (dd / 7) * ww;
+  card(s, MX, top, CW_, gh, WHITE, "Diagrama por semanas");
+  // meses
+  [["DIC", 0, 2], ["ENE", 2, 6], ["FEB", 6, 10], ["MAR", 10, 15]].forEach(([m, a, b], i) => {
+    mono(s, m, { x: gx + a * ww, y: top + 0.15, w: (b - a) * ww, h: 0.25, align: "center", color: INK, fontSize: 11 });
+    if (a > 0) s.addShape(pres.shapes.LINE, { x: gx + a * ww, y: top + 0.15, w: 0, h: gh - 0.3, line: { color: "D5D7D8", width: 0.75 } });
   });
-  // posición: mes 0 = dic 2026; fracción = día/30
-  const pos = (mi, day) => gx + (mi + (day - 1) / 31) * mw;
+  // semanas (día del lunes)
+  for (let w = 0; w < NW; w++) {
+    const d = new Date(D0 + w * 7 * 86400000);
+    mono(s, String(d.getUTCDate()), { x: gx + w * ww, y: top + 0.42, w: ww, h: 0.22, align: "center", fontSize: 9 });
+  }
+  const PH = { "Diseño": CLOUD, "Taller": ACCENT, "Instalación": INK };
   const rows = [
-    ["Arco publicitario", "KuNalé · Comedor 1 · Mariel", 0, 21, 1, 22, "22 ene"],
-    ["Barra · parte 1", "KuNalé · Comedor 1 · Alan", 0, 21, 1, 29, "29 ene"],
-    ["Barra nueva", "KuNalé · Comedor 2 · Alan", 1, 11, 3, 31, "31 mar"],
-    ["Barra · parte 2", "KuNalé · Comedor 1 · Alan", 2, 1, 3, 31, "31 mar"],
+    ["Arco publicitario", "Comedor 1 · entrega 22 ene", [["Diseño", day(2026,12,21), day(2026,12,23)], ["Taller", day(2027,1,11), day(2027,1,13)], ["Instalación", day(2027,1,14), day(2027,1,15)]]],
+    ["Barra · parte 1", "Comedor 1 · entrega 29 ene", [["Diseño", day(2027,1,4), day(2027,1,8)], ["Taller", day(2027,1,18), day(2027,1,27)], ["Instalación", day(2027,1,28), day(2027,1,29)]]],
+    ["Barra nueva", "Comedor 2 · entrega 19 mar", [["Diseño", day(2027,2,1), day(2027,2,5)], ["Taller", day(2027,2,8), day(2027,2,26)], ["Instalación", day(2027,3,15), day(2027,3,19)]]],
+    ["Barra · parte 2", "Comedor 1 · entrega 26 mar", [["Diseño", day(2027,2,8), day(2027,2,12)], ["Taller", day(2027,3,1), day(2027,3,12)], ["Instalación", day(2027,3,22), day(2027,3,26)]]],
   ];
-  const rh = (gh - 0.7) / rows.length;
+  const r0 = top + 0.72, rh = 0.6;
   rows.forEach((r, i) => {
-    const y = top + 0.6 + i * rh;
+    const y = r0 + i * rh;
     hline(s, MX + 0.3, y, CW_ - 0.6, "EEEFEF");
-    T(s, r[0], { x: lx + 0.3, y: y + 0.06, w: lw - 0.3, h: 0.32, fontSize: 16, bold: true });
-    T(s, r[1], { x: lx + 0.3, y: y + 0.37, w: lw - 0.3, h: 0.26, fontSize: 12.5, color: MUTED });
-    const x0 = pos(r[2], r[3]), x1 = Math.min(pos(r[4], r[5]), gx + gw - 0.05);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x0, y: y + rh / 2 - 0.17, w: x1 - x0, h: 0.34, rectRadius: 0.17, fill: { color: i < 2 ? INK : ACCENT }, line: { type: "none" }, objectName: "Barra " + r[0] });
-    T(s, "Entrega " + r[6], { x: x0 + 0.15, y: y + rh / 2 - 0.17, w: Math.max(x1 - x0 - 0.2, 1.6), h: 0.34, fontSize: 12, bold: true, color: WHITE, valign: "middle" });
+    T(s, r[0], { x: MX + 0.3, y: y + 0.06, w: lw - 0.3, h: 0.3, fontSize: 15, bold: true });
+    T(s, "KuNalé · " + r[1], { x: MX + 0.3, y: y + 0.34, w: lw - 0.3, h: 0.24, fontSize: 11.5, color: MUTED });
+    r[2].forEach(([ph, a, b]) => {
+      const x0 = X(a), x1 = X(b + 1);
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x0, y: y + 0.17, w: Math.max(x1 - x0, 0.12), h: 0.28, rectRadius: 0.08, fill: { color: PH[ph] }, line: { type: "none" }, objectName: r[0] + " · " + ph });
+    });
   });
-  card(s, MX, top + gh + 0.2, CW_, CB - top - gh - 0.2, INK, "Nota", { type: "none" });
-  cloud(s, "cloud-B5DFEF.png", MX + 0.35, top + gh + 0.32, 0.65);
-  T(s, "Primero entregamos el arco y la primera parte de la barra del Comedor 1. Después hacemos las dos barras al mismo tiempo.",
-    { x: MX + 1.3, y: top + gh + 0.2, w: CW_ - 1.6, h: CB - top - gh - 0.2, fontSize: 16, bold: true, color: WHITE, valign: "middle" });
-  s.addNotes("Proyectos de trabajo en dos comedores de KuNalé. Fechas de inicio aproximadas: dirección indicó finales de diciembre a enero para el arco y la parte 1, y enero a marzo para las barras del Comedor 1 y del Comedor 2.");
+  // carga por semana
+  const load = [1, 0, 1, 3, 2, 3, 1, 3, 2, 2, 2, 2, 2, 2, 0];
+  const team = (w) => (w >= 10 ? 8 : 7);
+  const ly = r0 + rows.length * rh + 0.05;
+  hline(s, MX + 0.3, ly - 0.03, CW_ - 0.6, "D5D7D8");
+  T(s, "Personas ocupadas", { x: MX + 0.3, y: ly + 0.04, w: lw - 0.3, h: 0.3, fontSize: 13, bold: true, color: INK2 });
+  load.forEach((n, w) => {
+    if (!n) return;
+    const x = gx + w * ww + 0.04;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: ly + 0.05, w: ww - 0.08, h: 0.3, rectRadius: 0.1, fill: { color: n >= 3 ? CLOUD : ASOFT }, line: { type: "none" } });
+    T(s, n + "/" + team(w), { x, y: ly + 0.05, w: ww - 0.08, h: 0.3, fontFace: MONO, fontSize: 10, color: INK, align: "center", valign: "middle" });
+  });
+  // leyenda
+  const lgy = top + gh + 0.2;
+  let lx = MX;
+  [["Diseño", CLOUD], ["Taller (fabricar o restaurar)", ACCENT], ["Instalación", INK]].forEach(([k, c]) => {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: lx, y: lgy + 0.07, w: 0.4, h: 0.2, rectRadius: 0.06, fill: { color: c }, line: { type: "none" } });
+    T(s, k, { x: lx + 0.5, y: lgy, w: 3.2, h: 0.34, fontSize: 13, color: INK2, valign: "middle" });
+    lx += k.length > 12 ? 3.4 : 1.8;
+  });
+  mono(s, "«3/7» = 3 DE 7 PERSONAS · TOPE: 3 POR SEMANA · PROPUESTA", { x: lx + 0.2, y: lgy, w: W - MX - lx - 0.2, h: 0.34, fontSize: 9.5, valign: "middle", align: "right" });
+  s.addNotes("Propuesta por fases. Arco: diseño Montserrat (21–23 dic), taller Ricardo (11–13 ene), instalación Mariel y Alan (14–15 ene). Barra C1 parte 1: diseño Alan (4–8 ene), taller Fernando y Ricardo (18–27 ene), instalación Mariel (28–29 ene). Barra C2: diseño Alan (1–5 feb), taller Fernando y Ricardo (8–26 feb), instalación Mariel y Fernando (15–19 mar). Barra C1 parte 2: diseño Alan (8–12 feb), taller Fernando y Ricardo (1–12 mar), instalación Mariel y Ricardo (22–26 mar). Las barras se hacen una tras otra, no al mismo tiempo. Detalle editable en la hoja Comedores KuNalé del Excel.");
 }
 
 // 18 · Gráfica
@@ -632,8 +657,9 @@ calDet("· T1", "De enero a marzo.", "Terminamos los comedores de KuNalé, llega
   ["29 ene", "Vacante: ventas", "Publicamos el anuncio para buscar a la persona de ventas.", "Víctor", "Contratación"],
   ["12 feb", "Capacitación", "Primer curso o taller del año para todo el equipo.", "Alan", "Equipo"],
   ["01 mar", "Llega: ventas", "Empieza a trabajar la persona de clientes y ventas.", "Víctor", "Contratación"],
-  ["26 mar", "Caso de estudio 1", "Subimos al sitio web un trabajo terminado, con fotos.", "Emilio", "Meta"],
-  ["31 mar", "Entrega: barras C1 y C2", "Terminan las barras de los comedores 1 y 2 de KuNalé.", "Alan", "Proyecto"],
+  ["19 mar", "Entrega: barra C2", "Instalamos la barra nueva del Comedor 2 de KuNalé.", "Alan", "Proyecto"],
+  ["26 mar", "Entrega: barra C1 · parte 2", "Terminamos de restaurar la barra del Comedor 1.", "Alan", "Proyecto"],
+  ["26 mar", "Caso de estudio 1", "Subimos al sitio web el arco o una barra, con fotos.", "Emilio", "Meta"],
 ], "Primer trimestre. El arco y la primera parte de la barra del Comedor 1 de KuNalé empiezan a finales de diciembre de 2026.");
 calDet("· T2", "De abril a junio.", "Primera revisión de metas, llega la persona de video y buscamos oficina.", [
   ["09 abr", "Revisión de 3 meses", "Vemos en el Excel si vamos bien con las metas.", "Víctor", "Revisión"],
