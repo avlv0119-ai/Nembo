@@ -250,7 +250,7 @@ divider("01 · Dónde estamos", "01", "Dónde estamos.", "Lo que hemos logrado d
 
 // 8 · Qué hacemos
 {
-  const s = content("01 · Dónde estamos", "01 · Qué hacemos", "Lo que hacemos hoy.", "Cinco servicios para marcas, más diseño de productos y un programa propio.");
+  const s = content("01 · Dónde estamos", "01 · Qué hacemos", "Lo que hacemos hoy.", "Cinco servicios, menús cada semana, diseño de productos y un programa propio.");
   const svc = [
     ["Branding", "Creamos la imagen de una marca: logo, colores y estilo."],
     ["Comunicación externa", "Hacemos que más clientes conozcan la marca."],
@@ -270,8 +270,8 @@ divider("01 · Dónde estamos", "01", "Dónde estamos.", "Lo que hemos logrado d
   const x = 8.5, w = W - MX - 8.5;
   card(s, x, CT, w, 1.95, WHITE, "También");
   mono(s, "TAMBIÉN HACEMOS", { x: x + 0.35, y: CT + 0.3, w: 3, h: 0.3 });
-  T(s, "Productos, uniformes y cosas impresas.", { x: x + 0.35, y: CT + 0.65, w: w - 0.7, h: 0.75, fontFace: HEAD, fontSize: 20 });
-  T(s, "Bolsos, mandiles, cajas, bolsas y gafetes.", { x: x + 0.35, y: CT + 1.42, w: w - 0.7, h: 0.4, fontSize: 14, color: INK2 });
+  T(s, "De 23 a 26 menús cada semana.", { x: x + 0.35, y: CT + 0.65, w: w - 0.7, h: 0.75, fontFace: HEAD, fontSize: 20 });
+  T(s, "Además: productos, uniformes, cajas y bolsas.", { x: x + 0.35, y: CT + 1.42, w: w - 0.7, h: 0.4, fontSize: 14, color: INK2 });
   card(s, x, CT + 2.15, w, CB - CT - 2.15, INK, "Celioh", { type: "none" });
   mono(s, "NUESTRO PROPIO PROGRAMA", { x: x + 0.35, y: CT + 2.45, w: 3.5, h: 0.3, color: CLOUD });
   T(s, "Celioh", { x: x + 0.35, y: CT + 2.8, w: w - 0.7, h: 0.55, fontFace: HEAD, fontSize: 30, color: WHITE });
@@ -375,12 +375,13 @@ metaSlide("02 · Metas · 1 de 5", "Meta 1: más clientes.", "Queremos más empr
 "Ingresos y clientes. Ocho empresas directas hoy; los 14 clientes de KuNalé se cuentan aparte. La meta de dinero depende de la facturación 2026, que falta capturar.");
 
 metaSlide("02 · Metas · 2 de 5", "Meta 2: hacer más y a tiempo.", "Queremos entregar más trabajos sin bajar la calidad y cumpliendo las fechas.", INK, [
-  ["Diseños", "Cuántos diseños entregamos en el año. Hoy hacemos unos 500.", "≈500", "700"],
+  ["Menús", "Menús que hacemos cada semana, todas las semanas, sin fallar.", "23–26", "23–26"],
+  ["Diseños", "Otros diseños en el año, sin contar los menús. Hoy, unos 500.", "≈500", "700"],
   ["Videos", "Cuántos videos entregamos. Son 2 al mes.", "—", "24"],
   ["Eventos", "Cuántos eventos de empresa producimos en el año.", "6+", "8"],
   ["Entregas a tiempo", "De cada 10 trabajos, cuántos entregamos en la fecha prometida.", "—", "9 de 10"],
 ], "«6+» Y «≈500» SALEN DE LO ACUMULADO DESDE 2024 EN NEMBO.COM.MX. METAS PROPUESTAS, POR VALIDAR.",
-"Producción. Los 700 diseños equivalen a unos 60 al mes.");
+"Producción. Los menús son trabajo fijo: de 23 a 26 cada semana (unos 1,200 al año). Los 700 diseños no incluyen los menús.");
 
 metaSlide("02 · Metas · 3 de 5", "Meta 3: un equipo más fuerte.", "Más manos, mejor preparadas, checando en Celioh y con oficina propia.", GOLD, [
   ["Personas nuevas", "Contratamos 3: una en marzo, otra en junio y otra en septiembre.", "0", "3"],
@@ -401,10 +402,10 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
 
 // 17 · Proyectos de los comedores (por fases y semanas)
 {
-  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: los comedores de KuNalé.", "Fases cortas: nunca más de 3 personas a la vez. Los demás siguen con su trabajo.");
+  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: los comedores de KuNalé.", "Fases cortas: nunca más de 3 personas a la vez, porque los menús no paran.");
   const D0 = Date.UTC(2026, 11, 21); // lunes 21 dic 2026
   const day = (y, m, d) => (Date.UTC(y, m - 1, d) - D0) / 86400000;
-  const NW = 15, top = CT, gh = 3.6, lw = 3.4, gx = MX + lw + 0.25, gw = W - MX - 0.2 - gx, ww = gw / NW;
+  const NW = 15, top = CT, gh = 3.85, lw = 3.4, gx = MX + lw + 0.25, gw = W - MX - 0.2 - gx, ww = gw / NW;
   const X = (dd) => gx + (dd / 7) * ww;
   card(s, MX, top, CW_, gh, WHITE, "Diagrama por semanas");
   // meses
@@ -424,7 +425,12 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
     ["Barra nueva", "Comedor 2 · entrega 19 mar", [["Diseño", day(2027,2,1), day(2027,2,5)], ["Taller", day(2027,2,8), day(2027,2,26)], ["Instalación", day(2027,3,15), day(2027,3,19)]]],
     ["Barra · parte 2", "Comedor 1 · entrega 26 mar", [["Diseño", day(2027,2,8), day(2027,2,12)], ["Taller", day(2027,3,1), day(2027,3,12)], ["Instalación", day(2027,3,22), day(2027,3,26)]]],
   ];
-  const r0 = top + 0.72, rh = 0.6;
+  // trabajo fijo: menús cada semana
+  const m0 = top + 0.72;
+  T(s, "Menús de cada semana", { x: MX + 0.3, y: m0 + 0.04, w: lw - 0.3, h: 0.3, fontSize: 15, bold: true });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: gx + 0.02, y: m0 + 0.06, w: gw - 0.04, h: 0.28, rectRadius: 0.08, fill: { color: GOLD }, line: { type: "none" }, objectName: "Menús semanales" });
+  T(s, "23 a 26 menús todas las semanas: es trabajo fijo, no se detiene", { x: gx + 0.15, y: m0 + 0.06, w: gw - 0.3, h: 0.28, fontSize: 11.5, bold: true, color: INK, valign: "middle" });
+  const r0 = m0 + 0.45, rh = 0.55;
   rows.forEach((r, i) => {
     const y = r0 + i * rh;
     hline(s, MX + 0.3, y, CW_ - 0.6, "EEEFEF");
@@ -440,7 +446,7 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
   const team = (w) => (w >= 10 ? 8 : 7);
   const ly = r0 + rows.length * rh + 0.05;
   hline(s, MX + 0.3, ly - 0.03, CW_ - 0.6, "D5D7D8");
-  T(s, "Personas ocupadas", { x: MX + 0.3, y: ly + 0.04, w: lw - 0.3, h: 0.3, fontSize: 13, bold: true, color: INK2 });
+  T(s, "Personas en comedores", { x: MX + 0.3, y: ly + 0.04, w: lw - 0.3, h: 0.3, fontSize: 13, bold: true, color: INK2 });
   load.forEach((n, w) => {
     if (!n) return;
     const x = gx + w * ww + 0.04;
@@ -450,12 +456,12 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
   // leyenda
   const lgy = top + gh + 0.2;
   let lx = MX;
-  [["Diseño", CLOUD], ["Taller (fabricar o restaurar)", ACCENT], ["Instalación", INK]].forEach(([k, c]) => {
+  [["Menús", GOLD], ["Diseño", CLOUD], ["Taller", ACCENT], ["Instalación", INK]].forEach(([k, c]) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: lx, y: lgy + 0.07, w: 0.4, h: 0.2, rectRadius: 0.06, fill: { color: c }, line: { type: "none" } });
     T(s, k, { x: lx + 0.5, y: lgy, w: 3.2, h: 0.34, fontSize: 13, color: INK2, valign: "middle" });
-    lx += k.length > 12 ? 3.4 : 1.8;
+    lx += 1.75;
   });
-  mono(s, "«3/7» = 3 DE 7 PERSONAS · TOPE: 3 POR SEMANA · PROPUESTA", { x: lx + 0.2, y: lgy, w: W - MX - lx - 0.2, h: 0.34, fontSize: 9.5, valign: "middle", align: "right" });
+  mono(s, "«3/7» = 3 DE 7 PERSONAS, APARTE DE MENÚS", { x: lx + 0.2, y: lgy, w: W - MX - lx - 0.2, h: 0.34, fontSize: 9.5, valign: "middle", align: "right" });
   s.addNotes("Propuesta por fases. Arco: diseño Montserrat (21–23 dic), taller Ricardo (11–13 ene), instalación Mariel y Alan (14–15 ene). Barra C1 parte 1: diseño Alan (4–8 ene), taller Fernando y Ricardo (18–27 ene), instalación Mariel (28–29 ene). Barra C2: diseño Alan (1–5 feb), taller Fernando y Ricardo (8–26 feb), instalación Mariel y Fernando (15–19 mar). Barra C1 parte 2: diseño Alan (8–12 feb), taller Fernando y Ricardo (1–12 mar), instalación Mariel y Ricardo (22–26 mar). Las barras se hacen una tras otra, no al mismo tiempo. Detalle editable en la hoja Comedores KuNalé del Excel.");
 }
 

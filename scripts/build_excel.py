@@ -118,8 +118,12 @@ inds = [
      "Emilio de los Santos", "Propuesta: 3 por semana, con trabajos reales del portafolio."),
     ("Proyectos", "Proyectos de comedores KuNalé entregados", "proyectos", "Mayor", "Suma", None, 4,
      "Alan Soria", "Arco publicitario C1, barra C1 parte 1, barra C1 parte 2 y barra C2. Ver hoja Proyectos."),
-    ("Producción", "Diseños entregados", "diseños", "Mayor", "Suma", None, 700,
-     "Alan Soria", "El sitio reporta 1000+ diseños acumulados desde 2024 (≈500 al año). Meta propuesta: 700 en 2027."),
+    ("Producción", "Menús por semana (promedio)", "menús", "Mayor", "Promedio", 23, 23,
+     "Por definir", "Trabajo fijo: hoy se hacen de 23 a 26 menús cada semana (dato de dirección). Meta: no bajar de 23."),
+    ("Producción", "Semanas con todos los menús a tiempo", "%", "Mayor", "Promedio", None, 1,
+     "Por definir", "Semanas en que se entregaron todos los menús a tiempo ÷ semanas del trimestre. Meta: todas."),
+    ("Producción", "Diseños entregados (sin menús)", "diseños", "Mayor", "Suma", None, 700,
+     "Alan Soria", "El sitio reporta 1000+ diseños acumulados desde 2024 (≈500 al año). Meta propuesta: 700 en 2027, sin contar menús."),
     ("Producción", "Eventos corporativos producidos", "eventos", "Mayor", "Suma", None, 8,
      "Mariel Garza", "El sitio reporta 6+ eventos acumulados desde 2024. Meta propuesta: 8 en 2027."),
     ("Producción", "Videos entregados", "videos", "Mayor", "Suma", None, 24,
@@ -421,6 +425,7 @@ for wk in range(NW):
 ws.conditional_formatting.add(f"H{lr2}:{L(8 + NW - 1)}{lr2}", FormulaRule(formula=[f"H{lr2}>$G${lr2 + 2}"], fill=fill(GOLD), font=Font(name=MONO, bold=True, color=INK)))
 ws.conditional_formatting.add(f"H{lr2}:{L(8 + NW - 1)}{lr2}", FormulaRule(formula=[f"H{lr2}=$G${lr2 + 2}"], fill=fill(CLOUD)))
 ws.conditional_formatting.add(f"H{lr2}:{L(8 + NW - 1)}{lr2}", FormulaRule(formula=[f"AND(H{lr2}>0,H{lr2}<$G${lr2 + 2})"], fill=fill(ACC_SOFT)))
+ws.cell(lr2 + 5, 2, "Aparte de estas fases, cada semana se hacen de 23 a 26 menús: es trabajo fijo que no se detiene.").font = f(9, color=MUTED, italic=True)
 ws.cell(lr2 + 4, 2, "Si una persona aparece en dos fases de la misma semana, se cuenta dos veces: revisa la columna «Quién».").font = f(9, color=MUTED, italic=True)
 ws.freeze_panes = "H8"
 

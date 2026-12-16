@@ -37,6 +37,9 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 - Se trabajan por fases cortas (diseño, taller, instalación) con un tope de 3 personas por semana; las barras van una tras otra. Entregas propuestas: barra C2 el 19 mar y barra C1 parte 2 el 26 mar. Detalle en la hoja «Comedores KuNalé».
 - 2027: buscar oficinas (fechas propuestas: buscar en mayo, elegir en julio, mudanza el 1 de octubre) y empezar a checar en Celioh.
 
+## Trabajo fijo
+- De 23 a 26 menús cada semana, todas las semanas. Responsable por confirmar.
+
 ## Puestos nuevos 2027
 Cuentas / ventas · Producción audiovisual · Software y web
 
