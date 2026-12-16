@@ -31,7 +31,7 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 - **14 clientes que llegan por KuNalé.** El «14 marcas activas» del sitio corresponde a esos clientes.
 - Los logotipos de clientes van en gris, como en nembo.com.mx.
 
-## Proyectos de trabajo
+## Proyectos de trabajo (comedores de KuNalé)
 - Finales de diciembre de 2026 a enero de 2027: restauración de la barra del Comedor 1 (parte 1) y entrega del arco publicitario del Comedor 1.
 - Enero a marzo de 2027: barra del Comedor 1 (restauración, parte 2) y barra del Comedor 2.
 - 2027: buscar oficinas (fechas propuestas: buscar en mayo, elegir en julio, mudanza el 1 de octubre) y empezar a checar en Celioh.

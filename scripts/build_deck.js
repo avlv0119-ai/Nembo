@@ -188,7 +188,7 @@ pres.addSection({ title: "Apertura" });
   const s = content("Apertura", "00 · Resumen", "2027 en una lámina.", "Tres cosas. Si solo recuerdas esta lámina, ya entendiste el plan.");
   const items = [
     ["14", "empresas directas", "Más clientes", "Hoy trabajamos directo con 8. Queremos 14, sin perder a los 14 clientes de KuNalé.", ACCENT],
-    ["700", "diseños en el año", "Más y a tiempo", "Además: 24 videos, 8 eventos y las barras de los comedores 1 y 2 antes de abril.", WHITE],
+    ["700", "diseños en el año", "Más y a tiempo", "Además: 24 videos, 8 eventos y los comedores de KuNalé listos antes de abril.", WHITE],
     ["10", "personas en el equipo", "Más equipo", "Hoy somos 7. Contratamos a 3 y nos mudamos a una oficina propia.", INK],
   ];
   const cw = (CW_ - 0.48) / 3, ch = CB - CT;
@@ -401,7 +401,7 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
 
 // 17 · Proyectos de los comedores
 {
-  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: terminar los comedores.", "Cuatro trabajos que empiezan en diciembre y deben quedar listos antes de abril.");
+  const s = content("02 · Hacia dónde vamos", "02 · Metas · 5 de 5", "Meta 5: los comedores de KuNalé.", "Cuatro trabajos en dos comedores de KuNalé, de diciembre a marzo.");
   const months = ["DIC 2026", "ENE 2027", "FEB 2027", "MAR 2027"];
   const lx = MX, lw = 4.2, gx = MX + lw + 0.2, gw = W - MX - gx, mw = gw / 4, top = CT, gh = 3.3;
   card(s, MX, top, CW_, gh, WHITE, "Diagrama de proyectos");
@@ -412,10 +412,10 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
   // posición: mes 0 = dic 2026; fracción = día/30
   const pos = (mi, day) => gx + (mi + (day - 1) / 31) * mw;
   const rows = [
-    ["Arco publicitario", "Comedor 1 · Mariel", 0, 21, 1, 22, "22 ene"],
-    ["Barra · parte 1", "Comedor 1 · Alan", 0, 21, 1, 29, "29 ene"],
-    ["Barra nueva", "Comedor 2 · Alan", 1, 11, 3, 31, "31 mar"],
-    ["Barra · parte 2", "Comedor 1 · Alan", 2, 1, 3, 31, "31 mar"],
+    ["Arco publicitario", "KuNalé · Comedor 1 · Mariel", 0, 21, 1, 22, "22 ene"],
+    ["Barra · parte 1", "KuNalé · Comedor 1 · Alan", 0, 21, 1, 29, "29 ene"],
+    ["Barra nueva", "KuNalé · Comedor 2 · Alan", 1, 11, 3, 31, "31 mar"],
+    ["Barra · parte 2", "KuNalé · Comedor 1 · Alan", 2, 1, 3, 31, "31 mar"],
   ];
   const rh = (gh - 0.7) / rows.length;
   rows.forEach((r, i) => {
@@ -431,7 +431,7 @@ metaSlide("02 · Metas · 4 de 5", "Meta 4: que nos conozcan más.", "Mostrar nu
   cloud(s, "cloud-B5DFEF.png", MX + 0.35, top + gh + 0.32, 0.65);
   T(s, "Primero entregamos el arco y la primera parte de la barra del Comedor 1. Después hacemos las dos barras al mismo tiempo.",
     { x: MX + 1.3, y: top + gh + 0.2, w: CW_ - 1.6, h: CB - top - gh - 0.2, fontSize: 16, bold: true, color: WHITE, valign: "middle" });
-  s.addNotes("Proyectos de trabajo de los comedores. Fechas de inicio aproximadas: dirección indicó finales de diciembre a enero para el arco y la parte 1, y enero a marzo para las barras del Comedor 1 y del Comedor 2.");
+  s.addNotes("Proyectos de trabajo en dos comedores de KuNalé. Fechas de inicio aproximadas: dirección indicó finales de diciembre a enero para el arco y la parte 1, y enero a marzo para las barras del Comedor 1 y del Comedor 2.");
 }
 
 // 18 · Gráfica
@@ -575,7 +575,7 @@ puesto(3, "Septiembre", "Alguien que programe.", "Su trabajo es hacer crecer Cel
 {
   const s = content("03 · Cómo lo hacemos", "03 · Calendario 2027", "El año de un vistazo.", "Lo más importante de cada trimestre. Las siguientes láminas tienen el detalle.");
   const qs = [
-    ["T1", "ENE – MAR", ["Barras y arco de los comedores", "Llega la persona de ventas", "Todos checan en Celioh"], ACCENT],
+    ["T1", "ENE – MAR", ["Barras y arco para KuNalé", "Llega la persona de ventas", "Todos checan en Celioh"], ACCENT],
     ["T2", "ABR – JUN", ["Llega la persona de video", "Empezamos a buscar oficina", "Primera revisión de metas"], INK],
     ["T3", "JUL – SEP", ["Elegimos oficina", "Llega quien programa", "Ajustamos metas"], GOLD],
     ["T4", "OCT – DIC", ["Nos mudamos a la oficina", "Plan para 2028", "Cierre del año"], CLOUD],
@@ -624,17 +624,17 @@ const calDet = (n, title, lead, rows, notes) => {
   });
   s.addNotes(notes);
 };
-calDet("· T1", "De enero a marzo.", "Terminamos los comedores, llega la persona de ventas y empezamos a medir.", [
+calDet("· T1", "De enero a marzo.", "Terminamos los comedores de KuNalé, llega la persona de ventas y empezamos a medir.", [
   ["11 ene", "Arranque del plan", "Presentamos el plan al equipo y aprobamos las metas.", "Víctor", "Revisión"],
   ["15 ene", "Todos checan en Celioh", "Desde hoy todos registran entrada y salida en la app.", "Víctor", "Meta"],
-  ["22 ene", "Entrega: arco del Comedor 1", "Entregamos el arco publicitario del Comedor 1.", "Mariel", "Proyecto"],
+  ["22 ene", "Entrega: arco del Comedor 1", "Entregamos el arco publicitario del Comedor 1 de KuNalé.", "Mariel", "Proyecto"],
   ["29 ene", "Entrega: barra C1 · parte 1", "Termina la primera parte de la restauración de la barra.", "Alan", "Proyecto"],
   ["29 ene", "Vacante: ventas", "Publicamos el anuncio para buscar a la persona de ventas.", "Víctor", "Contratación"],
   ["12 feb", "Capacitación", "Primer curso o taller del año para todo el equipo.", "Alan", "Equipo"],
   ["01 mar", "Llega: ventas", "Empieza a trabajar la persona de clientes y ventas.", "Víctor", "Contratación"],
   ["26 mar", "Caso de estudio 1", "Subimos al sitio web un trabajo terminado, con fotos.", "Emilio", "Meta"],
-  ["31 mar", "Entrega: barras C1 y C2", "Terminan la barra del Comedor 1 y la nueva del Comedor 2.", "Alan", "Proyecto"],
-], "Primer trimestre. El arco y la primera parte de la barra del Comedor 1 empiezan a finales de diciembre de 2026.");
+  ["31 mar", "Entrega: barras C1 y C2", "Terminan las barras de los comedores 1 y 2 de KuNalé.", "Alan", "Proyecto"],
+], "Primer trimestre. El arco y la primera parte de la barra del Comedor 1 de KuNalé empiezan a finales de diciembre de 2026.");
 calDet("· T2", "De abril a junio.", "Primera revisión de metas, llega la persona de video y buscamos oficina.", [
   ["09 abr", "Revisión de 3 meses", "Vemos en el Excel si vamos bien con las metas.", "Víctor", "Revisión"],
   ["16 abr", "Vacante: video", "Publicamos el anuncio para buscar a la persona de video.", "Víctor", "Contratación"],
@@ -746,7 +746,7 @@ pres.addSection({ title: "Cierre" });
   const s = content("Cierre", "04 · Para recordar", "Lo más importante.", "Si alguien te pregunta de qué trata el plan, puedes contestar esto.");
   const ideas = [
     "Pasar de 8 a 14 empresas directas.",
-    "Terminar los comedores 1 y 2 antes de abril.",
+    "Terminar los comedores de KuNalé antes de abril.",
     "Hacer 700 diseños y 24 videos, a tiempo.",
     "Contratar a 3 personas y tener oficina propia.",
     "Checar en Celioh y revisar cada 3 meses.",

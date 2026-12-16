@@ -53,7 +53,7 @@ rows = [
     ("Hojas", None),
     ("Indicadores 2027", "Metas por área. Cada trimestre se captura el resultado real y el avance y el estado se calculan solos."),
     ("Calendario 2027", "Hitos del año: contrataciones, revisiones, metas y eventos. La línea de tiempo se colorea sola por mes."),
-    ("Proyectos", "Proyectos de los comedores (barras y arco publicitario) y la mudanza a oficina, con su estado y una alerta si se atrasan."),
+    ("Proyectos", "Proyectos de los comedores de KuNalé (barras y arco publicitario) y la mudanza a oficina, con su estado y una alerta si se atrasan."),
     ("Equipo", "Equipo actual (según la prenómina de Celioh) y los puestos nuevos de 2027, con su fecha de ingreso prevista."),
     ("Cómo se llena", None),
     ("Celdas crema", "Son las únicas que se editan: punto de partida 2026, metas y resultados por trimestre."),
@@ -115,7 +115,7 @@ inds = [
      "Ejecutivo de cuentas", "Pedir reseña al entregar cada proyecto."),
     ("Portafolio y ventas", "Publicaciones en redes sociales", "publicaciones", "Mayor", "Suma", None, 144,
      "Emilio de los Santos", "Propuesta: 3 por semana, con trabajos reales del portafolio."),
-    ("Proyectos", "Proyectos de comedores entregados", "proyectos", "Mayor", "Suma", None, 4,
+    ("Proyectos", "Proyectos de comedores KuNalé entregados", "proyectos", "Mayor", "Suma", None, 4,
      "Alan Soria", "Arco publicitario C1, barra C1 parte 1, barra C1 parte 2 y barra C2. Ver hoja Proyectos."),
     ("Producción", "Diseños entregados", "diseños", "Mayor", "Suma", None, 700,
      "Alan Soria", "El sitio reporta 1000+ diseños acumulados desde 2024 (≈500 al año). Meta propuesta: 700 en 2027."),
@@ -218,13 +218,13 @@ D = dt.date
 hitos = [
     (D(2027, 1, 11), "Arranque 2027: presentación del plan al equipo", "Revisión", "Víctor Leal"),
     (D(2027, 1, 15), "Todo el equipo checa en Celioh", "Meta", "Víctor Leal"),
-    (D(2027, 1, 22), "Entrega: arco publicitario del Comedor 1", "Proyecto", "Mariel Garza"),
-    (D(2027, 1, 29), "Entrega: restauración de la barra del Comedor 1 · parte 1", "Proyecto", "Alan Soria"),
+    (D(2027, 1, 22), "Entrega: arco publicitario del Comedor 1 (KuNalé)", "Proyecto", "Mariel Garza"),
+    (D(2027, 1, 29), "Entrega: barra del Comedor 1 (KuNalé) · parte 1", "Proyecto", "Alan Soria"),
     (D(2027, 1, 29), "Publicar vacante: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
     (D(2027, 2, 12), "Capacitación de equipo · 1er semestre", "Equipo", "Alan Soria"),
     (D(2027, 3, 1), "Ingreso: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
     (D(2027, 3, 26), "Publicar caso de estudio 1 en el sitio", "Meta", "Emilio de los Santos"),
-    (D(2027, 3, 31), "Entrega: barra del Comedor 1 (parte 2) y barra del Comedor 2", "Proyecto", "Alan Soria"),
+    (D(2027, 3, 31), "Entrega: barras de los comedores 1 y 2 (KuNalé)", "Proyecto", "Alan Soria"),
     (D(2027, 4, 9), "Revisión de indicadores T1", "Revisión", "Víctor Leal"),
     (D(2027, 4, 16), "Publicar vacante: producción audiovisual", "Contratación", "Víctor Leal"),
     (D(2027, 5, 14), "Empezar la búsqueda de oficinas", "Meta", "Víctor Leal"),
@@ -327,12 +327,12 @@ title(ws, "03 · Proyectos", "Proyectos de trabajo 2027.",
       "Fechas de inicio aproximadas, por confirmar. La alerta se enciende sola si pasa la fecha de entrega y el proyecto no está entregado.")
 pcols = ["Proyecto", "Lugar", "Inicio", "Entrega", "Responsable", "Estado", "Alerta", "Nota"]
 header(ws, 6, 2, pcols)
-for k, w in zip("BCDEFGHI", [46, 16, 13, 13, 22, 14, 14, 50]): ws.column_dimensions[k].width = w
+for k, w in zip("BCDEFGHI", [40, 22, 13, 13, 22, 14, 14, 50]): ws.column_dimensions[k].width = w
 proys = [
-    ("Restauración de la barra · parte 1", "Comedor 1", D(2026, 12, 21), D(2027, 1, 29), "Alan Soria", "En curso", "Arranca a finales de diciembre de 2026."),
-    ("Arco publicitario", "Comedor 1", D(2026, 12, 21), D(2027, 1, 22), "Mariel Garza", "En curso", "Entrega en enero de 2027."),
-    ("Restauración de la barra · parte 2", "Comedor 1", D(2027, 2, 1), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
-    ("Barra nueva", "Comedor 2", D(2027, 1, 11), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
+    ("Restauración de la barra · parte 1", "KuNalé · Comedor 1", D(2026, 12, 21), D(2027, 1, 29), "Alan Soria", "En curso", "Arranca a finales de diciembre de 2026."),
+    ("Arco publicitario", "KuNalé · Comedor 1", D(2026, 12, 21), D(2027, 1, 22), "Mariel Garza", "En curso", "Entrega en enero de 2027."),
+    ("Restauración de la barra · parte 2", "KuNalé · Comedor 1", D(2027, 2, 1), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
+    ("Barra nueva", "KuNalé · Comedor 2", D(2027, 1, 11), D(2027, 3, 31), "Alan Soria", "Por iniciar", "Enero a marzo de 2027."),
     ("Búsqueda de oficinas y mudanza", "NEMBO", D(2027, 5, 14), D(2027, 10, 1), "Víctor Leal", "Por iniciar", "Buscar en mayo, elegir en julio, mudarnos en octubre (propuesta)."),
 ]
 dv_e = DataValidation(type="list", formula1='"Por iniciar,En curso,Entregado,Pausado"')
@@ -353,7 +353,7 @@ pe = 7 + len(proys) - 1
 ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"Atrasado"'], fill=fill(RISK), font=Font(name=BODY, bold=True, color="8A1F1F")))
 ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"A tiempo"'], fill=fill(ACC_SOFT), font=Font(name=BODY, bold=True, color="005E70")))
 ws.conditional_formatting.add(f"H7:H{pe}", CellIsRule(operator="equal", formula=['"Entregado"'], fill=fill(SURF2), font=Font(name=BODY, bold=True, color=INK2)))
-ws.cell(pe + 2, 2, "«Comedor 1» y «Comedor 2» como los nombró dirección. Fechas exactas de inicio y entrega por confirmar.").font = f(9, color=MUTED, italic=True)
+ws.cell(pe + 2, 2, "Comedores 1 y 2 de KuNalé, como los nombró dirección. Fechas exactas de inicio y entrega por confirmar.").font = f(9, color=MUTED, italic=True)
 
 for s in wb.worksheets:
     s.sheet_properties.tabColor = INK if s.title != "Léeme" else ACCENT
