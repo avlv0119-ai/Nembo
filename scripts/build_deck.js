@@ -151,9 +151,9 @@ pres.addSection({ title: "Apertura" });
     ["Apertura", "1–5", ["full", "full", "half"]],
     ["01 · Dónde estamos", "6–11", ["full", "full", "half"]],
     ["02 · Hacia dónde vamos", "12–18", ["full", "full", "none"]],
-    ["03 · Cómo lo hacemos", "19–31", ["full", "full", "half"]],
-    ["Decisiones", "32", ["half", "full", "none"]],
-    ["Cierre", "33–34", ["full", "full", "half"]],
+    ["03 · Cómo lo hacemos", "19–32", ["full", "full", "half"]],
+    ["Decisiones", "33", ["half", "full", "none"]],
+    ["Cierre", "34–35", ["full", "full", "half"]],
   ];
   const cols = ["Equipo", "Socios", "Clientes"];
   const y0 = CT, rowH = 0.5, cx = [7.4, 9.2, 11.0];
@@ -281,7 +281,7 @@ divider("01 · Dónde estamos", "01", "Dónde estamos.", "Lo que hemos logrado d
 
 // 9 · Marcas
 {
-  const s = content("01 · Dónde estamos", "01 · Clientes", "Las 8 empresas que nos contratan.", "Trabajamos directo con ellas. Además, KuNalé nos conecta con 14 clientes más.");
+  const s = content("01 · Dónde estamos", "01 · Clientes", "Las 8 empresas que nos contratan.", "Trabajamos directo con ellas; Weldu es la más nueva. KuNalé nos trae 14 clientes más.");
   const logos = [
     ["trmxlogo.png", 5.838, "Tokai Rika México"], ["aisinlogo-recorte.png", 5.172, "Aisin"], ["kunalelogo.png", 3.532, "KuNalé"], ["kumalogo-recorte.png", 3.145, "Kuma"],
     ["compadreslogo-recorte.png", 2.407, "Compadres de Parrilla"], ["sonadoreslogo.png", 2.802, "Soñadores Teatro"], ["aymalogo-recorte.png", 1.504, "Ayma"], ["weldulogo.png", 3.575, "Weldu"],
@@ -530,6 +530,35 @@ divider("03 · Cómo lo hacemos", "03", "Cómo lo hacemos.", "Quién hace qué, 
   });
   T(s, "Fernando y Ricardo reportan a Alan. Todos los demás reportan a dirección.", { x: MX, y: 6.45, w: 9, h: 0.3, fontSize: 13, color: INK2 });
   s.addNotes("Estructura confirmada en la entrevista. No mostrar a clientes: incluye nombres del equipo.");
+}
+
+// 19 · Quién hace qué hoy
+{
+  const s = content("03 · Cómo lo hacemos", "03 · Hoy, diciembre 2026", "Quién hace qué hoy.", "Siete personas y varios frentes a la vez. Esto hace cada quien esta semana.");
+  const ppl = [
+    ["Víctor", "DIRECCIÓN", "Soporte de la página web.", "Arranque · 11 ene"],
+    ["Alan", "DISEÑO INDUSTRIAL", "Diseño y seguimiento de la barra C1.", "Arco · 14 ene"],
+    ["Fernando", "DISEÑO INDUSTRIAL", "Diseño y seguimiento de la barra C1.", "Taller · 18 ene"],
+    ["Ricardo", "DISEÑO INDUSTRIAL", "Diseño del arco C1, para imprimir.", "Impresión · 11 ene"],
+    ["Montserrat", "VIDEO", "Edita el video de Weldu, cliente nuevo.", "2 videos al mes"],
+    ["Emilio", "DISEÑO Y REDES", "Menús de la semana: 23 a 26.", "Menús cada semana"],
+    ["Mariel", "DECORACIÓN Y MONTAJE", "Por confirmar.", "Arco · 14 ene"],
+  ];
+  const gap = 0.2, cw = (CW_ - 3 * gap) / 4, ch = (CB - CT - gap) / 2;
+  ppl.forEach((p, i) => {
+    const x = MX + (i % 4) * (cw + gap), y = CT + Math.floor(i / 4) * (ch + gap);
+    card(s, x, y, cw, ch, WHITE, "Persona " + p[0]);
+    T(s, p[0], { x: x + 0.3, y: y + 0.2, w: cw - 0.6, h: 0.4, fontFace: HEAD, fontSize: 22 });
+    mono(s, p[1], { x: x + 0.3, y: y + 0.6, w: cw - 0.6, h: 0.25, fontSize: 9.5, color: ACCENT });
+    T(s, p[2], { x: x + 0.3, y: y + 0.9, w: cw - 0.6, h: 0.6, fontSize: 14, bold: true, color: p[2] === "Por confirmar." ? MUTED : INK });
+    hline(s, x + 0.3, y + ch - 0.48, cw - 0.6, "E3E4E3");
+    mono(s, "SIGUE: " + p[3].toUpperCase(), { x: x + 0.3, y: y + ch - 0.42, w: cw - 0.5, h: 0.3, fontSize: 9.5, color: INK2, valign: "middle", charSpacing: 0.2 });
+  });
+  const x = MX + 3 * (cw + gap), y = CT + ch + gap;
+  card(s, x, y, cw, ch, INK, "Resumen hoy", { type: "none" });
+  cloud(s, "cloud-B5DFEF.png", x + 0.3, y + 0.25, 0.6);
+  T(s, "Comedores de KuNalé, menús, Weldu y la página web: todo a la vez.", { x: x + 0.3, y: y + 0.75, w: cw - 0.6, h: 1.1, fontSize: 15, bold: true, color: WHITE });
+  s.addNotes("Fotografía del equipo en diciembre de 2026, según dirección. Montserrat (Cuyito) edita el video de Weldu. Falta confirmar en qué está Mariel. No mostrar a clientes: incluye nombres del equipo.");
 }
 
 // 19–21 · Un puesto por lámina

@@ -42,7 +42,8 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 
 ## En qué está cada quien (dic 2026)
 - Emilio: menús semanales.
-- «Cuyito»: edición para el cliente nuevo (por confirmar quién es y qué cliente).
+- Montserrat («Cuyito»): edición de video para Weldu, el cliente nuevo.
+- Mariel: por confirmar.
 - Ricardo: diseño del arco del Comedor 1, que se va a imprimir.
 - Alan y Fernando: diseño de la barra y seguimiento.
 - Víctor: soporte y mantenimiento de la página web.

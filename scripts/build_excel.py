@@ -289,22 +289,22 @@ ws.freeze_panes = "C7"
 ws = wb.create_sheet("Equipo")
 title(ws, "03 · Equipo", "Quiénes somos y quiénes llegan.",
       "Equipo actual según la prenómina de Celioh (4–10 dic 2026). La estructura de reporte fue confirmada en la entrevista.")
-ecols = ["Nombre", "Puesto", "Área", "Reporta a", "Estado", "Ingreso previsto"]
+ecols = ["Nombre", "Puesto", "Área", "Reporta a", "Estado", "Ingreso previsto", "En qué está hoy (dic 2026)"]
 header(ws, 6, 2, ecols)
-for k, w in zip("BCDEFG", [32, 44, 30, 28, 14, 16]): ws.column_dimensions[k].width = w
+for k, w in zip("BCDEFGH", [32, 44, 30, 28, 14, 16, 46]): ws.column_dimensions[k].width = w
 def hito_row(txt):
     return cs + [k for k, h in enumerate(hitos) if h[1] == txt][0]
 team = [
-    ("Víctor Alfonso Leal Vélez", "Dueño", "Dirección", "—", "Actual", None),
-    ("Alan Eliud Soria", "Gerente de Diseño Industrial", "Diseño Industrial", "Víctor Alfonso Leal Vélez", "Actual", None),
-    ("Fernando Ayala", "Diseñador industrial", "Diseño Industrial", "Alan Eliud Soria", "Actual", None),
-    ("Ricardo López", "Diseñador industrial junior", "Diseño Industrial", "Alan Eliud Soria", "Actual", None),
-    ("Montserrat Hernández García", "Diseñadora gráfica y editora de video", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None),
-    ("Emilio de los Santos Robledo", "Diseñador gráfico y community manager", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None),
-    ("Mariel Garza Ramos", "Especialista en decoración y montaje en sitio", "Decoración y Montaje", "Víctor Alfonso Leal Vélez", "Actual", None),
-    ("Por contratar", "Ejecutivo de cuentas / ventas", "Cuentas y Ventas", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: ejecutivo de cuentas / ventas')}"),
-    ("Por contratar", "Productor audiovisual", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: producción audiovisual')}"),
-    ("Por contratar", "Desarrollador de software y web", "Software y Web", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: software y web')}"),
+    ("Víctor Alfonso Leal Vélez", "Dueño", "Dirección", "—", "Actual", None, "Soporte y mantenimiento de la página web"),
+    ("Alan Eliud Soria", "Gerente de Diseño Industrial", "Diseño Industrial", "Víctor Alfonso Leal Vélez", "Actual", None, "Diseño de la barra del Comedor 1 (KuNalé) y seguimiento"),
+    ("Fernando Ayala", "Diseñador industrial", "Diseño Industrial", "Alan Eliud Soria", "Actual", None, "Diseño de la barra del Comedor 1 (KuNalé) y seguimiento"),
+    ("Ricardo López", "Diseñador industrial junior", "Diseño Industrial", "Alan Eliud Soria", "Actual", None, "Diseño del arco del Comedor 1 (KuNalé), para imprimir"),
+    ("Montserrat Hernández García", "Diseñadora gráfica y editora de video", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None, "Edición de video para Weldu (cliente nuevo)"),
+    ("Emilio de los Santos Robledo", "Diseñador gráfico y community manager", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None, "Menús de la semana (23 a 26)"),
+    ("Mariel Garza Ramos", "Especialista en decoración y montaje en sitio", "Decoración y Montaje", "Víctor Alfonso Leal Vélez", "Actual", None, "Por confirmar"),
+    ("Por contratar", "Ejecutivo de cuentas / ventas", "Cuentas y Ventas", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: ejecutivo de cuentas / ventas')}", "—"),
+    ("Por contratar", "Productor audiovisual", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: producción audiovisual')}", "—"),
+    ("Por contratar", "Desarrollador de software y web", "Software y Web", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: software y web')}", "—"),
 ]
 for i, row in enumerate(team):
     r = 7 + i
