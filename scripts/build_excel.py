@@ -53,6 +53,7 @@ rows = [
     ("Hojas", None),
     ("Indicadores 2027", "Metas por área. Cada trimestre se captura el resultado real y el avance y el estado se calculan solos."),
     ("Calendario 2027", "Hitos del año: contrataciones, revisiones, metas y eventos. La línea de tiempo se colorea sola por mes."),
+    ("Presupuesto 2027", "Gastos nuevos del plan mes por mes. Se llenan los montos (celdas crema) y el total sale solo."),
     ("Comedores KuNalé", "Las fases de cada proyecto semana por semana y cuántas personas ocupan. Se marca en dorado si pasan de 3 a la vez."),
     ("Proyectos", "Proyectos de los comedores de KuNalé (barras y arco publicitario) y la mudanza a oficina, con su estado y una alerta si se atrasan."),
     ("Equipo", "Equipo actual (según la prenómina de Celioh) y los puestos nuevos de 2027, con su fecha de ingreso prevista."),
@@ -108,6 +109,14 @@ inds = [
      "Ejecutivo de cuentas", "Porcentaje de clientes de 2026 que contratan de nuevo en 2027."),
     ("Ingresos y clientes", "Ticket promedio por proyecto", "MXN", "Mayor", "Promedio", None, "=IF({P}=\"\",\"\",{P}*(1+{ST}))",
      "Víctor Leal", "Meta = partida 2026 × (1 + aumento de ticket). Supuesto abajo."),
+    ("Control del dinero", "Semanas con cobros y gastos al día", "%", "Mayor", "Promedio", None, 1,
+     "Víctor Leal", "Cada cobro y cada gasto anotado la misma semana, en un solo lugar."),
+    ("Control del dinero", "Meses cerrados (ingresos, gastos y ganancia)", "meses", "Mayor", "Suma", 0, 12,
+     "Víctor Leal", "Cierre de cada mes con el contador. El de enero se hace a principios de febrero."),
+    ("Control del dinero", "Proyectos con ganancia calculada", "%", "Mayor", "Promedio", None, 1,
+     "Víctor Leal", "Lo cobrado menos lo que costó cada proyecto (materiales, horas, proveedores)."),
+    ("Control del dinero", "Reportes mensuales a socios", "reportes", "Mayor", "Suma", 0, 12,
+     "Víctor Leal", "Una hoja al mes con ingresos, gastos y ganancia. Comparar con la hoja Presupuesto 2027."),
     ("Portafolio y ventas", "Propuestas enviadas a empresas nuevas", "propuestas", "Mayor", "Suma", None, 48,
      "Ejecutivo de cuentas", "Propuesta: 4 al mes. Cada propuesta lleva ejemplos del portafolio."),
     ("Portafolio y ventas", "Casos de estudio publicados en el sitio", "casos", "Mayor", "Suma", None, 4,
@@ -232,7 +241,8 @@ hitos = [
     (D(2027, 1, 22), "Entrega: arco publicitario del Comedor 1 (KuNalé)", "Proyecto", "Ricardo López"),
     (D(2027, 1, 29), "Entrega: barra del Comedor 1 (KuNalé) · parte 1", "Proyecto", "Alan Soria"),
     (D(2027, 1, 29), "Publicar vacante: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
-    (D(2027, 1, 29), "Elegir contador, forma de registrar a NEMBO y revisar que la marca esté libre", "Meta", "Víctor Leal"),
+    (D(2027, 1, 29), "Elegir contador: registro, marca libre y cómo llevar cobros y gastos", "Meta", "Víctor Leal"),
+    (D(2027, 2, 5), "Primer cierre de mes (enero): ingresos, gastos y ganancia", "Meta", "Víctor Leal"),
     (D(2027, 2, 12), "Capacitación de equipo · 1er semestre", "Equipo", "Alan Soria"),
     (D(2027, 2, 26), "Registro de NEMBO como empresa", "Meta", "Víctor Leal"),
     (D(2027, 3, 1), "Ingreso: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
@@ -336,6 +346,67 @@ for k, (lab, fm) in enumerate([("Equipo actual", '=COUNTIF(F7:F16,"Actual")'),
     c = ws.cell(19 + k, 3, fm); c.font = f(14, True, INK, DISPLAY); c.alignment = Alignment(horizontal="left", indent=1)
     for col in (2, 3): ws.cell(19 + k, col).border = line
 ws.cell(23, 2, "Las fechas de ingreso vienen del Calendario 2027 (texto verde = vínculo a otra hoja).").font = f(9, color=MUTED, italic=True)
+
+# ---------------------------------------------------------- Presupuesto 2027
+ws = wb.create_sheet("Presupuesto 2027", 2)
+title(ws, "02 · Presupuesto", "Lo que cuesta el plan.",
+      "Llena «Monto» en pesos (celdas crema). Mensual = se paga cada mes desde el mes de inicio. Una vez = solo ese mes. Montos por definir con dirección y el contador.")
+bcols = ["Gasto", "Tipo de pago", "Mes de inicio", "Monto (MXN)"]
+header(ws, 7, 2, bcols)
+mnames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+for m, name in enumerate(mnames):
+    c = ws.cell(7, 6 + m, name.upper()); c.font = f(8.5, True, "FFFFFF", MONO); c.fill = fill(INK2)
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws.cell(6, 6 + m, m + 1).font = f(1, color=PAPER)
+    ws.column_dimensions[L(6 + m)].width = 10
+c = ws.cell(7, 18, "TOTAL 2027"); c.font = f(8.5, True, "FFFFFF", MONO); c.fill = fill(INK); c.alignment = Alignment(horizontal="center", vertical="center")
+for k, w in zip("BCDE", [34, 13, 12, 14]): ws.column_dimensions[k].width = w
+ws.column_dimensions["R"].width = 14
+gastos = [
+    ("Sueldo · persona de ventas", "Mensual", 3), ("Sueldo · persona de video", "Mensual", 6),
+    ("Sueldo · persona que programa", "Mensual", 9), ("Seguro Social del equipo", "Mensual", 3),
+    ("Contador", "Mensual", 1), ("Registro de la empresa", "Una vez", 2), ("Registro de la marca", "Una vez", 3),
+    ("Renta de la oficina", "Mensual", 10), ("Mudanza y muebles", "Una vez", 10),
+    ("Capacitación · 1er semestre", "Una vez", 2), ("Capacitación · 2º semestre", "Una vez", 8),
+]
+dv_p = DataValidation(type="list", formula1='"Mensual,Una vez"'); ws.add_data_validation(dv_p)
+dv_m = DataValidation(type="whole", operator="between", formula1="1", formula2="12"); ws.add_data_validation(dv_m)
+g0 = 8
+for i, (g, tp, mi) in enumerate(gastos):
+    r = g0 + i
+    for col, v in ((2, g), (3, tp), (4, mi), (5, None)):
+        c = ws.cell(r, col, v); c.font = f(10, col == 2, INK if col == 2 else INK2); c.border = line
+        c.alignment = Alignment(vertical="center", indent=1)
+        if col in (3, 4, 5): c.fill = INPUT
+    ws.cell(r, 5).number_format = '"$"#,##0'
+    dv_p.add(ws.cell(r, 3)); dv_m.add(ws.cell(r, 4))
+    for m in range(12):
+        col = 6 + m; M = f"{L(col)}$6"
+        c = ws.cell(r, col, f'=IF(OR($E{r}="",$D{r}=""),0,IF($C{r}="Mensual",IF({M}>=$D{r},$E{r},0),IF({M}=$D{r},$E{r},0)))')
+        c.number_format = '"$"#,##0;-"$"#,##0;"–"'; c.font = f(9.5, name=MONO, color=INK2); c.border = line
+    c = ws.cell(r, 18, f"=SUM(F{r}:Q{r})"); c.number_format = '"$"#,##0;-"$"#,##0;"–"'; c.font = f(10, True, name=MONO); c.border = line
+    ws.row_dimensions[r].height = 22
+ge = g0 + len(gastos) - 1
+tr = ge + 1
+ws.cell(tr, 2, "Gasto nuevo del mes").font = f(10, True)
+ws.cell(tr + 1, 2, "Gasto nuevo acumulado").font = f(10, True, INK2)
+for m in range(13):
+    col = 6 + m if m < 12 else 18; cl = L(col)
+    c = ws.cell(tr, col, f"=SUM({cl}{g0}:{cl}{ge})"); c.number_format = '"$"#,##0;-"$"#,##0;"–"'; c.font = f(10, True, name=MONO); c.fill = fill(ACC_SOFT)
+    if m < 12:
+        c = ws.cell(tr + 1, col, f"=SUM($F${tr}:{cl}{tr})"); c.number_format = '"$"#,##0;-"$"#,##0;"–"'; c.font = f(9.5, name=MONO, color=INK2)
+# Comparación con 2026
+cr = tr + 3
+ws.cell(cr, 2, "COMPARAR CON LO QUE GANAMOS").font = f(9, True, ACCENT, MONO)
+ws.cell(cr + 1, 2, "Lo que cobró NEMBO en 2026 (contador)").font = f(10, True)
+c = ws.cell(cr + 1, 5); c.fill = INPUT; c.number_format = '"$"#,##0'; c.border = line
+ws.cell(cr + 2, 2, "Cobro promedio al mes en 2026").font = f(10, color=INK2)
+c = ws.cell(cr + 2, 5, f'=IF(E{cr + 1}="","",E{cr + 1}/12)'); c.number_format = '"$"#,##0'; c.font = f(10, True)
+ws.cell(cr + 3, 2, "Gasto nuevo de diciembre vs. cobro promedio").font = f(10, color=INK2)
+c = ws.cell(cr + 3, 5, f'=IF(OR(E{cr + 2}="",E{cr + 2}=0),"",Q{tr}/E{cr + 2})'); c.number_format = "0%"; c.font = f(10, True)
+ws.cell(cr + 5, 2, "Regla de oro (propuesta): no contratar ni rentar si lo cobrado en el trimestre anterior no alcanza para pagarlo.").font = f(9, color=MUTED, italic=True)
+ws.cell(cr + 6, 2, "Meses de inicio tomados del calendario del plan. Montos en blanco: no hay datos de 2026 todavía.").font = f(9, color=MUTED, italic=True)
+ws.freeze_panes = "F8"
 
 # ---------------------------------------------------------------- Proyectos
 ws = wb.create_sheet("Proyectos", 3)

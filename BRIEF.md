@@ -37,6 +37,9 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 - Se trabajan por fases cortas (diseño, taller, instalación) con un tope de 3 personas por semana; las barras van una tras otra. Entregas propuestas: barra C2 el 19 mar y barra C1 parte 2 el 26 mar. Detalle en la hoja «Comedores KuNalé».
 - 2027: buscar oficinas (fechas propuestas: buscar en mayo, elegir en julio, mudanza el 1 de octubre) y empezar a checar en Celioh.
 
+## Control del dinero (meta 7)
+- No se sabe cuánto ganó NEMBO en 2026. Meta 2027: llevar mejor control de ganancias y costos (cobros y gastos al día, cierre mensual, ganancia por proyecto, reporte a socios). Montos del presupuesto en blanco hasta tener datos.
+
 ## En regla (2027)
 - Registrar a NEMBO como empresa y su marca, y dar de alta a los chicos en el Seguro Social. Fechas propuestas: contador y revisión de marca 29 ene, empresa 26 feb, solicitud de marca 12 mar, altas 15 mar.
 
