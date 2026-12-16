@@ -125,7 +125,7 @@ inds = [
     ("Producción", "Diseños entregados (sin menús)", "diseños", "Mayor", "Suma", None, 700,
      "Alan Soria", "El sitio reporta 1000+ diseños acumulados desde 2024 (≈500 al año). Meta propuesta: 700 en 2027, sin contar menús."),
     ("Producción", "Eventos corporativos producidos", "eventos", "Mayor", "Suma", None, 8,
-     "Mariel Garza", "El sitio reporta 6+ eventos acumulados desde 2024. Meta propuesta: 8 en 2027."),
+     "Víctor Leal", "El sitio reporta 6+ eventos acumulados desde 2024. Meta propuesta: 8 en 2027."),
     ("Producción", "Videos entregados", "videos", "Mayor", "Suma", None, 24,
      "Montserrat Hernández", "Propuesta: 2 al mes, con apoyo de producción audiovisual desde junio."),
     ("Producción", "Entregas a tiempo", "%", "Mayor", "Promedio", None, 0.9,
@@ -229,7 +229,7 @@ D = dt.date
 hitos = [
     (D(2027, 1, 11), "Arranque 2027: presentación del plan al equipo", "Revisión", "Víctor Leal"),
     (D(2027, 1, 15), "Todo el equipo checa en Celioh", "Meta", "Víctor Leal"),
-    (D(2027, 1, 22), "Entrega: arco publicitario del Comedor 1 (KuNalé)", "Proyecto", "Mariel Garza"),
+    (D(2027, 1, 22), "Entrega: arco publicitario del Comedor 1 (KuNalé)", "Proyecto", "Ricardo López"),
     (D(2027, 1, 29), "Entrega: barra del Comedor 1 (KuNalé) · parte 1", "Proyecto", "Alan Soria"),
     (D(2027, 1, 29), "Publicar vacante: ejecutivo de cuentas / ventas", "Contratación", "Víctor Leal"),
     (D(2027, 1, 29), "Elegir contador, forma de registrar a NEMBO y revisar que la marca esté libre", "Meta", "Víctor Leal"),
@@ -311,7 +311,7 @@ team = [
     ("Ricardo López", "Diseñador industrial junior", "Diseño Industrial", "Alan Eliud Soria", "Actual", None, "Diseño del arco del Comedor 1 (KuNalé), para imprimir"),
     ("Montserrat Hernández García", "Diseñadora gráfica y editora de video", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None, "Edición de video para Weldu (cliente nuevo)"),
     ("Emilio de los Santos Robledo", "Diseñador gráfico y community manager", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Actual", None, "Menús de la semana (23 a 26)"),
-    ("Mariel Garza Ramos", "Especialista en decoración y montaje en sitio", "Decoración y Montaje", "Víctor Alfonso Leal Vélez", "Actual", None, "Por confirmar"),
+    ("Mariel Garza Ramos", "Especialista en decoración y montaje en sitio", "Decoración y Montaje", "Víctor Alfonso Leal Vélez", "Actual", None, "—"),
     ("Por contratar", "Ejecutivo de cuentas / ventas", "Cuentas y Ventas", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: ejecutivo de cuentas / ventas')}", "—"),
     ("Por contratar", "Productor audiovisual", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: producción audiovisual')}", "—"),
     ("Por contratar", "Desarrollador de software y web", "Software y Web", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: software y web')}", "—"),
@@ -390,16 +390,16 @@ for wk in range(NW):
 fases = [
     ("Arco publicitario · Comedor 1", "Diseño", D(2026, 12, 14), D(2026, 12, 23), "Ricardo", 1),
     ("Arco publicitario · Comedor 1", "Impresión", D(2027, 1, 11), D(2027, 1, 13), "Ricardo", 1),
-    ("Arco publicitario · Comedor 1", "Instalación", D(2027, 1, 14), D(2027, 1, 15), "Mariel y Alan", 2),
+    ("Arco publicitario · Comedor 1", "Instalación", D(2027, 1, 14), D(2027, 1, 15), "Alan (con Ricardo)", 1),
     ("Barra · parte 1 · Comedor 1", "Diseño", D(2026, 12, 14), D(2026, 12, 23), "Alan y Fernando", 2),
     ("Barra · parte 1 · Comedor 1", "Taller", D(2027, 1, 18), D(2027, 1, 27), "Fernando y Ricardo", 2),
-    ("Barra · parte 1 · Comedor 1", "Instalación", D(2027, 1, 28), D(2027, 1, 29), "Mariel", 1),
+    ("Barra · parte 1 · Comedor 1", "Instalación", D(2027, 1, 28), D(2027, 1, 29), "Alan", 1),
     ("Barra nueva · Comedor 2", "Diseño", D(2027, 2, 1), D(2027, 2, 5), "Alan", 1),
     ("Barra nueva · Comedor 2", "Taller", D(2027, 2, 8), D(2027, 2, 26), "Fernando y Ricardo", 2),
-    ("Barra nueva · Comedor 2", "Instalación", D(2027, 3, 15), D(2027, 3, 19), "Mariel y Fernando", 2),
+    ("Barra nueva · Comedor 2", "Instalación", D(2027, 3, 15), D(2027, 3, 19), "Alan y Fernando", 2),
     ("Barra · parte 2 · Comedor 1", "Diseño", D(2027, 2, 8), D(2027, 2, 12), "Alan", 1),
     ("Barra · parte 2 · Comedor 1", "Taller", D(2027, 3, 1), D(2027, 3, 12), "Fernando y Ricardo", 2),
-    ("Barra · parte 2 · Comedor 1", "Instalación", D(2027, 3, 22), D(2027, 3, 26), "Mariel y Ricardo", 2),
+    ("Barra · parte 2 · Comedor 1", "Instalación", D(2027, 3, 22), D(2027, 3, 26), "Alan y Ricardo", 2),
 ]
 dv_f = DataValidation(type="list", formula1='"Diseño,Taller,Impresión,Instalación"'); ws.add_data_validation(dv_f)
 f0 = 8

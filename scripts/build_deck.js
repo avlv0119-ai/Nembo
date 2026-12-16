@@ -420,7 +420,7 @@ metaSlide("02 · Metas · 4 de 6", "Meta 4: que nos conozcan más.", "Mostrar nu
   }
   const PH = { "Diseño": CLOUD, "Taller": ACCENT, "Impresión": ACCENT, "Instalación": INK };
   const rows = [
-    ["Arco publicitario", "Comedor 1 · entrega 22 ene", [["Diseño", day(2026,12,14), day(2026,12,23), 1], ["Impresión", day(2027,1,11), day(2027,1,13), 1], ["Instalación", day(2027,1,14), day(2027,1,15), 2]]],
+    ["Arco publicitario", "Comedor 1 · entrega 22 ene", [["Diseño", day(2026,12,14), day(2026,12,23), 1], ["Impresión", day(2027,1,11), day(2027,1,13), 1], ["Instalación", day(2027,1,14), day(2027,1,15), 1]]],
     ["Barra · parte 1", "Comedor 1 · entrega 29 ene", [["Diseño", day(2026,12,14), day(2026,12,23), 2], ["Taller", day(2027,1,18), day(2027,1,27), 2], ["Instalación", day(2027,1,28), day(2027,1,29), 1]]],
     ["Barra nueva", "Comedor 2 · entrega 19 mar", [["Diseño", day(2027,2,1), day(2027,2,5), 1], ["Taller", day(2027,2,8), day(2027,2,26), 2], ["Instalación", day(2027,3,15), day(2027,3,19), 2]]],
     ["Barra · parte 2", "Comedor 1 · entrega 26 mar", [["Diseño", day(2027,2,8), day(2027,2,12), 1], ["Taller", day(2027,3,1), day(2027,3,12), 2], ["Instalación", day(2027,3,22), day(2027,3,26), 2]]],
@@ -462,7 +462,7 @@ metaSlide("02 · Metas · 4 de 6", "Meta 4: que nos conozcan más.", "Mostrar nu
     lx += k.length > 10 ? 2.6 : 1.6;
   });
   mono(s, "«3/7» = 3 DE 7 PERSONAS", { x: lx + 0.2, y: lgy, w: W - MX - lx - 0.2, h: 0.34, fontSize: 9.5, valign: "middle", align: "right" });
-  s.addNotes("Arranque real (dic 2026): Ricardo diseña el arco, que se va a imprimir; Alan y Fernando diseñan la barra y dan seguimiento; Emilio hace los menús. Resto propuesto: arco impresión con seguimiento de Ricardo (11–13 ene), instalación Mariel y Alan (14–15 ene). Barra C1 parte 1: diseño Alan y Fernando (14–23 dic), taller Fernando y Ricardo (18–27 ene), instalación Mariel (28–29 ene). Barra C2: diseño Alan (1–5 feb), taller Fernando y Ricardo (8–26 feb), instalación Mariel y Fernando (15–19 mar). Barra C1 parte 2: diseño Alan (8–12 feb), taller Fernando y Ricardo (1–12 mar), instalación Mariel y Ricardo (22–26 mar). Las barras se hacen una tras otra, no al mismo tiempo. Detalle editable en la hoja Comedores KuNalé del Excel.");
+  s.addNotes("Arranque real (dic 2026): Ricardo diseña el arco, que se va a imprimir; Alan y Fernando diseñan la barra y dan seguimiento; Emilio hace los menús. Resto propuesto: arco impresión con seguimiento de Ricardo (11–13 ene), instalación Alan con Ricardo (14–15 ene). Barra C1 parte 1: diseño Alan y Fernando (14–23 dic), taller Fernando y Ricardo (18–27 ene), instalación Alan (28–29 ene). Barra C2: diseño Alan (1–5 feb), taller Fernando y Ricardo (8–26 feb), instalación Alan y Fernando (15–19 mar). Barra C1 parte 2: diseño Alan (8–12 feb), taller Fernando y Ricardo (1–12 mar), instalación Alan y Ricardo (22–26 mar). Las barras se hacen una tras otra, no al mismo tiempo. Detalle editable en la hoja Comedores KuNalé del Excel.");
 }
 
 // 18 · Meta 6: en regla
@@ -559,7 +559,7 @@ divider("03 · Cómo lo hacemos", "03", "Cómo lo hacemos.", "Quién hace qué, 
 
 // 19 · Quién hace qué hoy
 {
-  const s = content("03 · Cómo lo hacemos", "03 · Hoy, diciembre 2026", "Quién hace qué hoy.", "Siete personas y varios frentes a la vez. Esto hace cada quien esta semana.");
+  const s = content("03 · Cómo lo hacemos", "03 · Hoy, diciembre 2026", "Quién hace qué hoy.", "Varios frentes a la vez. Esto hace cada quien esta semana.");
   const ppl = [
     ["Víctor", "DIRECCIÓN", "Soporte de la página web.", "Arranque · 11 ene"],
     ["Alan", "DISEÑO INDUSTRIAL", "Diseño y seguimiento de la barra C1.", "Arco · 14 ene"],
@@ -567,7 +567,6 @@ divider("03 · Cómo lo hacemos", "03", "Cómo lo hacemos.", "Quién hace qué, 
     ["Ricardo", "DISEÑO INDUSTRIAL", "Diseño del arco C1, para imprimir.", "Impresión · 11 ene"],
     ["Montserrat", "VIDEO", "Edita el video de Weldu, cliente nuevo.", "2 videos al mes"],
     ["Emilio", "DISEÑO Y REDES", "Menús de la semana: 23 a 26.", "Menús cada semana"],
-    ["Mariel", "DECORACIÓN Y MONTAJE", "Por confirmar.", "Arco · 14 ene"],
   ];
   const gap = 0.2, cw = (CW_ - 3 * gap) / 4, ch = (CB - CT - gap) / 2;
   ppl.forEach((p, i) => {
@@ -579,11 +578,11 @@ divider("03 · Cómo lo hacemos", "03", "Cómo lo hacemos.", "Quién hace qué, 
     hline(s, x + 0.3, y + ch - 0.48, cw - 0.6, "E3E4E3");
     mono(s, "SIGUE: " + p[3].toUpperCase(), { x: x + 0.3, y: y + ch - 0.42, w: cw - 0.5, h: 0.3, fontSize: 9.5, color: INK2, valign: "middle", charSpacing: 0.2 });
   });
-  const x = MX + 3 * (cw + gap), y = CT + ch + gap;
-  card(s, x, y, cw, ch, INK, "Resumen hoy", { type: "none" });
-  cloud(s, "cloud-B5DFEF.png", x + 0.3, y + 0.25, 0.6);
-  T(s, "Comedores de KuNalé, menús, Weldu y la página web: todo a la vez.", { x: x + 0.3, y: y + 0.75, w: cw - 0.6, h: 1.1, fontSize: 15, bold: true, color: WHITE });
-  s.addNotes("Fotografía del equipo en diciembre de 2026, según dirección. Montserrat (Cuyito) edita el video de Weldu. Falta confirmar en qué está Mariel. No mostrar a clientes: incluye nombres del equipo.");
+  const x = MX + 2 * (cw + gap), y = CT + ch + gap, w2 = 2 * cw + gap;
+  card(s, x, y, w2, ch, INK, "Resumen hoy", { type: "none" });
+  cloud(s, "cloud-B5DFEF.png", x + 0.35, y + 0.3, 0.8);
+  T(s, "Comedores de KuNalé, menús, Weldu y la página web: todo al mismo tiempo.", { x: x + 0.35, y: y + 0.95, w: w2 - 0.7, h: 0.8, fontSize: 18, bold: true, color: WHITE });
+  s.addNotes("Fotografía del equipo en diciembre de 2026, según dirección. Montserrat (Cuyito) edita el video de Weldu. No mostrar a clientes: incluye nombres del equipo.");
 }
 
 // 19–21 · Un puesto por lámina
