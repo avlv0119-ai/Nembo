@@ -38,7 +38,7 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 - 2027: buscar oficinas (fechas propuestas: buscar en mayo, elegir en julio, mudanza el 1 de octubre) y empezar a checar en Celioh.
 
 ## En regla (2027)
-- Registrar a NEMBO como empresa y dar de alta a los chicos en el Seguro Social. Fechas propuestas: contador 29 ene, registro 26 feb, altas 15 mar.
+- Registrar a NEMBO como empresa y su marca, y dar de alta a los chicos en el Seguro Social. Fechas propuestas: contador y revisión de marca 29 ene, empresa 26 feb, solicitud de marca 12 mar, altas 15 mar.
 
 ## Trabajo fijo
 - De 23 a 26 menús cada semana, todas las semanas. Los hace Emilio.

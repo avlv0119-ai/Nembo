@@ -327,7 +327,7 @@ divider("01 · Dónde estamos", "01", "Dónde estamos.", "Lo que hemos logrado d
     ["El video depende de diseño.", "Quien diseña también graba y edita, y eso le quita tiempo para diseñar."],
     ["No hay quien programe.", "Hoy Víctor, además de dirigir, da soporte y mantenimiento a la página web."],
     ["No medimos lo que hacemos.", "Sin números claros no sabemos si vamos bien. Nadie checa entrada en Celioh."],
-    ["No estamos en regla.", "NEMBO no está registrada, los chicos no están dados de alta y no tenemos oficina."],
+    ["No estamos en regla.", "Ni la empresa ni la marca están registradas, nadie está dado de alta y no hay oficina."],
   ];
   const gap = 0.24, cw = (CW_ - 2 * gap) / 3, ch = (CB - CT - gap) / 2;
   p.forEach((it, i) => {
@@ -467,9 +467,9 @@ metaSlide("02 · Metas · 4 de 6", "Meta 4: que nos conozcan más.", "Mostrar nu
 
 // 18 · Meta 6: en regla
 {
-  const s = content("02 · Hacia dónde vamos", "02 · Metas · 6 de 6", "Meta 6: NEMBO en regla.", "Este año registramos a NEMBO como empresa y damos de alta a todo el equipo.");
+  const s = content("02 · Hacia dónde vamos", "02 · Metas · 6 de 6", "Meta 6: NEMBO en regla.", "Este año registramos la empresa y la marca NEMBO, y damos de alta a todo el equipo.");
   const parts = [
-    ["Registrar a NEMBO", "Para que NEMBO exista como empresa ante la ley.", [["29 ENE", "Elegir con un contador cómo registrarla."], ["26 FEB", "Hacer el registro de NEMBO."]], ACCENT],
+    ["Empresa y marca", "Para existir ante la ley y proteger el nombre.", [["29 ENE", "Elegir contador y revisar que el nombre esté libre."], ["26 FEB", "Registrar a NEMBO como empresa."], ["12 MAR", "Pedir el registro de la marca NEMBO."]], ACCENT],
     ["Dar de alta a los chicos", "Para que todos tengan Seguro Social.", [["01 MAR", "La persona de ventas entra ya dada de alta."], ["15 MAR", "Dar de alta a los 6 chicos del equipo."], ["JUN Y SEP", "Los que lleguen, dados de alta desde su primer día."]], INK],
   ];
   const gap = 0.24, cw = (CW_ - gap) / 2, ch = CB - CT - 0.45;
@@ -486,8 +486,8 @@ metaSlide("02 · Metas · 4 de 6", "Meta 4: que nos conozcan más.", "Mostrar nu
       T(s, st[1], { x: x + 1.8, y: y + 0.05, w: cw - 2.15, h: 0.68, fontSize: 16, bold: true, valign: "middle" });
     });
   });
-  mono(s, "FECHAS PROPUESTAS · CONFIRMAR CON UN CONTADOR · RESPONSABLE: VÍCTOR", { x: MX, y: CB - 0.3, w: CW_, h: 0.3, fontSize: 10 });
-  s.addNotes("Dirección pidió registrar a NEMBO y dar de alta a los chicos en 2027. Se propone hacerlo en el primer trimestre, antes de la primera contratación, con apoyo de un contador. Las fechas y el tipo de registro deben confirmarse con el contador.");
+  mono(s, "FECHAS PROPUESTAS · CONFIRMAR CON UN CONTADOR · LA MARCA PUEDE TARDAR VARIOS MESES EN SALIR", { x: MX, y: CB - 0.3, w: CW_, h: 0.3, fontSize: 10 });
+  s.addNotes("Dirección pidió registrar a NEMBO (empresa y marca) y dar de alta a los chicos en 2027. La marca se pide después de registrar la empresa para que quede a su nombre; el trámite de marca puede tardar varios meses. Se propone hacerlo en el primer trimestre, antes de la primera contratación, con apoyo de un contador. Las fechas y el tipo de registro deben confirmarse con el contador.");
 }
 
 // 19 · Gráfica
@@ -715,12 +715,13 @@ calDet("· enero", "Enero.", "Arrancamos el plan, entregamos el arco y la primer
   ["22 ene", "Entrega: arco del Comedor 1", "Entregamos el arco publicitario del Comedor 1 de KuNalé.", "Ricardo", "Proyecto"],
   ["29 ene", "Entrega: barra C1 · parte 1", "Termina la primera parte de la restauración de la barra.", "Alan", "Proyecto"],
   ["29 ene", "Vacante: ventas", "Publicamos el anuncio para buscar a la persona de ventas.", "Víctor", "Contratación"],
-  ["29 ene", "Elegir contador", "Decidimos con un contador cómo registrar a NEMBO.", "Víctor", "Meta"],
+  ["29 ene", "Elegir contador", "Decidimos cómo registrar a NEMBO y revisamos que la marca esté libre.", "Víctor", "Meta"],
 ], "Enero. El arco y la primera parte de la barra del Comedor 1 de KuNalé empiezan en diciembre de 2026.");
-calDet("· febrero y marzo", "Febrero y marzo.", "NEMBO queda registrada, damos de alta al equipo y terminamos los comedores.", [
+calDet("· febrero y marzo", "Febrero y marzo.", "Registramos empresa y marca, damos de alta al equipo y terminamos los comedores.", [
   ["12 feb", "Capacitación", "Primer curso o taller del año para todo el equipo.", "Alan", "Equipo"],
   ["26 feb", "Registro de NEMBO", "NEMBO queda registrada como empresa.", "Víctor", "Meta"],
   ["01 mar", "Llega: ventas", "Empieza la persona de ventas, ya dada de alta.", "Víctor", "Contratación"],
+  ["12 mar", "Marca NEMBO", "Pedimos el registro de la marca. Puede tardar meses en salir.", "Víctor", "Meta"],
   ["15 mar", "Altas del equipo", "Damos de alta a los 6 chicos en el Seguro Social.", "Víctor", "Equipo"],
   ["19 mar", "Entrega: barra C2", "Instalamos la barra nueva del Comedor 2 de KuNalé.", "Alan", "Proyecto"],
   ["26 mar", "Entrega: barra C1 · parte 2", "Terminamos de restaurar la barra del Comedor 1.", "Alan", "Proyecto"],
@@ -839,7 +840,7 @@ pres.addSection({ title: "Cierre" });
     "Pasar de 8 a 14 empresas directas.",
     "Terminar los comedores de KuNalé antes de abril.",
     "Hacer 700 diseños, 24 videos y los menús de cada semana.",
-    "Registrar a NEMBO y dar de alta a todo el equipo.",
+    "Registrar empresa y marca, y dar de alta a todos.",
     "Contratar a 3, tener oficina y checar en Celioh.",
   ];
   const lw = 7.6, rh = (CB - CT) / ideas.length;
