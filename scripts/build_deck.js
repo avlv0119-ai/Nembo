@@ -832,39 +832,39 @@ calDet("· T4", "De octubre a diciembre.", "Nos mudamos, planeamos 2028 y cerram
 
 // ======================================================= CIERRE
 pres.addSection({ title: "04 · Dinero y riesgos" });
-divider("04 · Dinero y riesgos", "04", "Dinero y riesgos.", "Lo que cuesta el plan, cómo lo pagamos y qué hacemos si algo sale mal.")
+divider("04 · Dinero y riesgos", "04", "Dinero y riesgos.", "Qué costos vamos a investigar, cómo cuidamos el dinero y qué hacemos si algo sale mal.")
   .addNotes("Sección para socios. Los montos se llenan en la hoja Presupuesto 2027 del Excel.");
 
-// Lo que cuesta el plan
+// Costos por investigar
 {
-  const s = content("04 · Dinero y riesgos", "04 · Gastos nuevos", "Lo que cuesta el plan.", "Gastos que no tenemos hoy. Los montos se llenan en el Excel y las cuentas salen solas.");
-  const rows = [
-    ["Persona de ventas", "Sueldo", "Desde marzo", "Cada mes"],
-    ["Persona de video", "Sueldo", "Desde junio", "Cada mes"],
-    ["Persona que programa", "Sueldo", "Desde septiembre", "Cada mes"],
-    ["Seguro Social del equipo", "Altas", "Desde marzo", "Cada mes"],
-    ["Contador", "Servicio", "Desde enero", "Cada mes"],
-    ["Registro de la empresa", "Trámite", "Febrero", "Una vez"],
-    ["Registro de la marca", "Trámite", "Marzo", "Una vez"],
-    ["Renta de la oficina", "Oficina", "Desde octubre", "Cada mes"],
-    ["Mudanza y muebles", "Oficina", "Octubre", "Una vez"],
-    ["Capacitación", "Equipo", "Febrero y agosto", "Dos veces"],
+  const s = content("04 · Dinero y riesgos", "04 · Costos", "Costos que vamos a investigar.", "Antes de gastar, averiguamos cuánto cuesta cada cosa. No adivinamos números.");
+  const groups = [
+    ["Personas", ACCENT, ["Sueldo: ventas", "Sueldo: video", "Sueldo: programación", "Seguro Social del equipo"]],
+    ["Trámites", GOLD, ["Contador", "Registro de la empresa", "Registro de la marca"]],
+    ["Oficina y equipo", INK, ["Renta de la oficina", "Mudanza y muebles", "Capacitación"]],
   ];
-  card(s, MX, CT, CW_, CB - CT, WHITE, "Tabla de gastos");
-  const cx = [MX + 0.35, MX + 4.2, MX + 6.2, MX + 8.4, MX + 9.95];
-  ["GASTO", "TIPO", "CUÁNDO EMPIEZA", "CADA CUÁNTO", "MONTO"].forEach((h, i) => mono(s, h, { x: cx[i], y: CT + 0.18, w: 2, h: 0.3 }));
-  const rh = (CB - CT - 0.6) / rows.length;
-  rows.forEach((r, i) => {
-    const y = CT + 0.52 + i * rh;
-    hline(s, MX + 0.35, y, CW_ - 0.7, "E3E4E3");
-    T(s, r[0], { x: cx[0], y, w: 3.8, h: rh, fontSize: 15, bold: true, valign: "middle" });
-    T(s, r[1], { x: cx[1], y, w: 1.9, h: rh, fontSize: 13.5, color: INK2, valign: "middle" });
-    T(s, r[2], { x: cx[2], y, w: 2.1, h: rh, fontSize: 13.5, color: INK2, valign: "middle" });
-    T(s, r[3], { x: cx[3], y, w: 1.5, h: rh, fontSize: 13.5, color: INK2, valign: "middle" });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx[4], y: y + 0.05, w: 1.6, h: rh - 0.1, rectRadius: 0.08, fill: { color: CREAM }, line: { type: "none" } });
-    T(s, "$", { x: cx[4] + 0.12, y, w: 1.4, h: rh, fontFace: MONO, fontSize: 12, color: MUTED, valign: "middle" });
+  const gap = 0.2, cw = (CW_ - 2 * gap) / 3, ch = 2.2;
+  groups.forEach((g, i) => {
+    const x = MX + i * (cw + gap);
+    card(s, x, CT, cw, ch, WHITE, "Costos " + g[0]);
+    dot(s, x + 0.3, CT + 0.33, 0.2, g[1]);
+    T(s, g[0], { x: x + 0.62, y: CT + 0.2, w: cw - 0.9, h: 0.45, fontFace: HEAD, fontSize: 20, valign: "middle" });
+    g[2].forEach((t, j) => {
+      const y = CT + 0.75 + j * 0.34;
+      T(s, t, { x: x + 0.62, y, w: cw - 0.9, h: 0.32, fontSize: 15, color: INK2, valign: "middle" });
+    });
   });
-  s.addNotes("Montos en blanco a propósito: se capturan en la hoja Presupuesto 2027 del Excel. Para el Seguro Social, pedir al contador el costo mensual por persona.");
+  const y2 = CT + ch + 0.2, h2 = CB - y2;
+  card(s, MX, y2, CW_, h2, INK, "Cuándo lo sabremos", { type: "none" });
+  mono(s, "CUÁNDO LO SABREMOS", { x: MX + 0.35, y: y2 + 0.22, w: 5, h: 0.3, color: CLOUD });
+  const when = [["ENERO", "El contador nos dice cuánto cuestan los trámites, el Seguro Social y su servicio."], ["ANTES DE CADA VACANTE", "Investigamos cuánto se paga en Monterrey por cada puesto."], ["MAYO", "Al buscar oficina, comparamos rentas, mudanza y muebles."]];
+  const ww = (CW_ - 0.7 - 2 * 0.3) / 3;
+  when.forEach((w2, i) => {
+    const x = MX + 0.35 + i * (ww + 0.3);
+    mono(s, w2[0], { x, y: y2 + 0.62, w: ww, h: 0.28, fontSize: 11, color: GOLD });
+    T(s, w2[1], { x, y: y2 + 0.92, w: ww, h: h2 - 1.0, fontSize: 14, color: WHITE });
+  });
+  s.addNotes("Todavía no tenemos los montos. Cada costo se investiga en la fecha indicada y se anota en la hoja Presupuesto 2027 del Excel, que hace las cuentas sola.");
 }
 
 // Cómo lo pagamos
@@ -895,23 +895,22 @@ divider("04 · Dinero y riesgos", "04", "Dinero y riesgos.", "Lo que cuesta el p
 
 // Riesgos y plan B
 {
-  const s = content("04 · Dinero y riesgos", "04 · Riesgos", "Si algo sale mal: plan B.", "Cuatro cosas que nos pueden pasar y qué haríamos.");
+  const s = content("04 · Dinero y riesgos", "04 · Riesgos", "Si algo sale mal: plan B.", "Tres cosas que nos pueden pasar y qué haríamos.");
   const rk = [
     ["KuNalé deja de trabajar con nosotros.", "14 de nuestros clientes llegan por KuNalé.", "Por eso la meta 1: más empresas directas, para no depender de uno solo."],
     ["No alcanza el dinero.", "Aún no sabemos cuánto ganamos en 2026.", "Regla de oro: pausamos la siguiente contratación o la mudanza."],
     ["Una contratación no funciona.", "La persona no se adapta o no da resultados.", "Periodo de prueba y no contratamos a la siguiente hasta que funcione."],
-    ["Se atrasan los comedores.", "Coinciden con los menús y con Weldu.", "Tope de 3 personas por semana y avisar a KuNalé con tiempo."],
   ];
-  const gap = 0.24, cw = (CW_ - gap) / 2, ch = (CB - CT - gap) / 2;
+  const gap = 0.24, cw = (CW_ - 2 * gap) / 3, ch = CB - CT;
   rk.forEach((r, i) => {
-    const x = MX + (i % 2) * (cw + gap), y = CT + Math.floor(i / 2) * (ch + gap);
+    const x = MX + i * (cw + gap), y = CT;
     card(s, x, y, cw, ch, WHITE, "Riesgo " + (i + 1));
-    T(s, String(i + 1), { x: x + 0.35, y: y + 0.22, w: 0.6, h: 0.55, fontFace: HEAD, fontSize: 30, color: GOLD });
-    T(s, r[0], { x: x + 0.95, y: y + 0.22, w: cw - 1.3, h: 0.55, fontFace: HEAD, fontSize: 19, valign: "middle" });
-    T(s, r[1], { x: x + 0.95, y: y + 0.78, w: cw - 1.3, h: 0.35, fontSize: 13.5, color: MUTED });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.95, y: y + 1.2, w: cw - 1.3, h: ch - 1.4, rectRadius: 0.1, fill: { color: ASOFT }, line: { type: "none" } });
+    T(s, String(i + 1), { x: x + 0.35, y: y + 0.25, w: 0.8, h: 0.8, fontFace: HEAD, fontSize: 44, color: GOLD });
+    T(s, r[0], { x: x + 0.35, y: y + 1.1, w: cw - 0.7, h: 0.8, fontFace: HEAD, fontSize: 21 });
+    T(s, r[1], { x: x + 0.35, y: y + 1.92, w: cw - 0.7, h: 0.6, fontSize: 14, color: MUTED });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.25, y: y + 2.65, w: cw - 0.5, h: ch - 2.9, rectRadius: 0.12, fill: { color: ASOFT }, line: { type: "none" } });
     T(s, [{ text: "Plan B: ", options: { bold: true, color: TEAL_DK } }, { text: r[2], options: { color: INK } }],
-      { x: x + 1.1, y: y + 1.2, w: cw - 1.6, h: ch - 1.4, fontSize: 14, valign: "middle" });
+      { x: x + 0.45, y: y + 2.65, w: cw - 0.9, h: ch - 2.9, fontSize: 15, valign: "middle" });
   });
   s.addNotes("Riesgos principales del plan y su respuesta. No mostrar a clientes.");
 }
