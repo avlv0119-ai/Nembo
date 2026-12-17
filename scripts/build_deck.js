@@ -398,7 +398,7 @@ metaSlide("02 · Metas · 2 de 7", "Meta 2: más trabajo, a tiempo.", "Producir 
 "Producción. Los menús son trabajo fijo: de 23 a 26 cada semana (unos 1,200 al año). Los 700 diseños no incluyen los menús.");
 
 metaSlide("02 · Metas · 3 de 7", "Meta 3: un equipo más fuerte.", "Más manos, mejor preparadas, con asistencia registrada y oficina propia.", GOLD, [
-  ["Personas nuevas", "Cuatro: en marzo, junio, septiembre y octubre.", "0", "4"],
+  ["Personas nuevas", "Cuatro: en marzo, abril, junio y septiembre.", "0", "4"],
   ["Equipo total", "Cuántas personas trabajan en NEMBO al cerrar el año.", "7", "11"],
   ["Capacitación", "Horas de cursos o talleres para cada persona en el año.", "—", "20 h"],
   ["Asistencia en Celioh", "De cada 100 días de trabajo, en cuántos checamos entrada.", "0", "95"],
@@ -484,7 +484,7 @@ metaSlide("02 · Metas · 4 de 7", "Meta 4: que nos conozcan.", "Mostrar el trab
   const s = content("02 · Hacia dónde vamos", "02 · Metas · 6 de 7", "Meta 6: NEMBO en regla.", "Empresa y marca registradas. Todo el equipo, dado de alta.");
   const parts = [
     ["Empresa y marca", "Para existir ante la ley y proteger el nombre.", [["29 ENE", "Elegir contador y revisar que el nombre esté libre."], ["26 FEB", "Registrar a NEMBO como empresa."], ["12 MAR", "Pedir el registro de la marca NEMBO."]], ACCENT],
-    ["Dar de alta a los chicos", "Para que todos tengan Seguro Social.", [["01 MAR", "La persona de ventas entra ya dada de alta."], ["15 MAR", "Dar de alta a los 6 chicos del equipo."], ["JUN A OCT", "Los que lleguen, dados de alta desde su primer día."]], INK],
+    ["Dar de alta a los chicos", "Para que todos tengan Seguro Social.", [["01 MAR", "La persona de ventas entra ya dada de alta."], ["15 MAR", "Dar de alta a los 6 chicos del equipo."], ["ABR A SEP", "Los que lleguen, dados de alta desde su primer día."]], INK],
   ];
   const gap = 0.24, cw = (CW_ - gap) / 2, ch = CB - CT - 0.45;
   parts.forEach((p, i) => {
@@ -515,8 +515,8 @@ metaSlide("02 · Metas · 7 de 7", "Meta 7: cuentas claras.", "Cada peso que ent
 
 // 19 · Gráfica
 {
-  const s = content("02 · Hacia dónde vamos", "02 · El equipo crece", "De 7 a 11 personas.", "Una incorporación por trimestre, en el orden que más impacto tiene.");
-  s.addChart(pres.charts.BAR, [{ name: "Personas en el equipo", labels: ["Hoy", "Marzo", "Junio", "Septiembre", "Octubre"], values: [7, 8, 9, 10, 11] }], {
+  const s = content("02 · Hacia dónde vamos", "02 · El equipo crece", "De 7 a 11 personas.", "Cuatro incorporaciones, en el orden que más impacto tiene.");
+  s.addChart(pres.charts.BAR, [{ name: "Personas en el equipo", labels: ["Hoy", "Marzo", "Abril", "Junio", "Septiembre"], values: [7, 8, 9, 10, 11] }], {
     x: MX, y: CT, w: 7.2, h: CB - CT, barDir: "col", barGapWidthPct: 50,
     chartColors: [HEX.ink, HEX.accent, HEX.accent, HEX.accent, HEX.accent],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontFace: "+mn-lt", dataLabelFontSize: 18, dataLabelColor: HEX.ink, dataLabelFontBold: true,
@@ -525,7 +525,7 @@ metaSlide("02 · Metas · 7 de 7", "Meta 7: cuentas claras.", "Cada peso que ent
     showLegend: false, showTitle: false, objectName: "Gráfica: personas en el equipo",
   });
   const x = 8.4, w = W - MX - x;
-  const steps = [["MAR", "Ventas y clientes", "Para conseguir más clientes."], ["JUN", "Video", "Para hacer 24 videos y 8 eventos."], ["SEP", "Programación", "Para Celioh y las páginas web."], ["OCT", "Decoración junior", "Para eventos, montajes e instalaciones."]];
+  const steps = [["MAR", "Ventas y clientes", "Para conseguir más clientes."], ["ABR", "Decoración junior", "Antes del Día de las Madres."], ["JUN", "Video", "Para hacer 24 videos y 8 eventos."], ["SEP", "Programación", "Para Celioh y las páginas web."]];
   steps.forEach((st, i) => {
     const y = CT + 0.05 + i * 1.06;
     pill(s, x, y + 0.04, st[0], ASOFT, TEAL_DK, 0.75);
@@ -550,7 +550,7 @@ divider("03 · Cómo lo hacemos", "03", "Cómo lo hacemos.", "Equipo, puestos nu
   const cols = [
     ["Diseño Industrial", [["Alan Eliud Soria", "Gerente del área", "lead"], ["Fernando Ayala", "Diseñador industrial"], ["Ricardo López", "Diseñador industrial junior"]]],
     ["Diseño Gráfico, Video y Redes", [["Montserrat Hernández García", "Diseño gráfico y edición de video"], ["Emilio de los Santos Robledo", "Diseño gráfico y redes sociales"], ["Productor audiovisual", "Llega en junio", "new"]]],
-    ["Decoración y Montaje", [["Mariel Garza Ramos", "Decoración y montaje"], ["Decoradora junior", "Llega en octubre", "new"]]],
+    ["Decoración y Montaje", [["Mariel Garza Ramos", "Decoración y montaje"], ["Decoradora junior", "Llega en abril", "new"]]],
     ["Cuentas y Ventas", [["Ejecutivo de cuentas", "Llega en marzo", "new"]]],
     ["Software y Web", [["Desarrollador", "Llega en septiembre", "new"]]],
   ];
@@ -642,16 +642,6 @@ puesto(1, "Marzo", "Ventas y clientes.", "Cuidar a los clientes de hoy y traer a
   ["Atender a los clientes actuales y darles seguimiento.", "Buscar empresas nuevas y hacerles propuestas.", "Hacer las cotizaciones y cerrar los acuerdos.", "Avisar al equipo qué se vendió y para cuándo."],
   ["14 empresas", "6 clientes nuevos", "6 de 10 vuelven"], "cloud-008FA9.png",
   "Puesto: ejecutivo de cuentas y ventas. Ingreso previsto el 1 de marzo; la vacante se publica el 29 de enero. Con clientes se puede decir: tendrás una persona dedicada a ti.");
-puesto(2, "Junio", "Producción audiovisual.", "Grabar, editar y producir, para que diseño se dedique a diseñar.",
-  "Hoy quien diseña también graba y edita. Las dos cosas se atrasan.",
-  ["Grabar videos de eventos y de empresas.", "Editar videos con música, textos y subtítulos.", "Preparar el equipo de grabación de cada evento.", "Entregar 2 videos al mes, a tiempo."],
-  ["24 videos", "8 eventos", "9 de 10 a tiempo"], "cloud-1E3442.png",
-  "Puesto: productor audiovisual. Ingreso previsto el 1 de junio; la vacante se publica el 16 de abril.");
-puesto(3, "Septiembre", "Software y web.", "Hacer crecer Celioh y las páginas web de los clientes.",
-  "Hoy Víctor, además de dirigir, da soporte a la página web. Celioh y las páginas de clientes necesitan a alguien de tiempo completo.",
-  ["Mejorar Celioh y corregir sus fallas.", "Hacer las páginas web de los clientes.", "Ayudar a vender Celioh a otras empresas.", "Cuidar que todo funcione bien en el celular."],
-  ["Celioh", "Páginas web", "Más servicios"], "cloud-B5DFEF.png",
-  "Puesto: desarrollador de software y web. Ingreso previsto el 1 de septiembre; la vacante se publica el 16 de julio.");
 // Por qué decoración no puede esperar
 {
   const s = content("03 · Cómo lo hacemos", "03 · Decoración", "Por qué decoración no puede esperar.", "Hoy toda la decoración depende de una sola persona. No alcanza.");
@@ -671,17 +661,27 @@ puesto(3, "Septiembre", "Software y web.", "Hacer crecer Celioh y las páginas w
   const y2 = CT + ch + 0.22;
   card(s, MX, y2, CW_, CB - y2, INK, "Con una segunda persona", { type: "none" });
   cloud(s, "cloud-B5DFEF.png", MX + 0.4, y2 + 0.38, 0.95);
-  mono(s, "CON UNA SEGUNDA PERSONA", { x: MX + 1.65, y: y2 + 0.28, w: 6, h: 0.3, color: CLOUD });
+  mono(s, "DESDE ABRIL, CON UNA SEGUNDA PERSONA", { x: MX + 1.65, y: y2 + 0.28, w: 6, h: 0.3, color: CLOUD });
   T(s, "Jornadas sanas, decoraciones completas y más comedores atendidos.", { x: MX + 1.65, y: y2 + 0.6, w: CW_ - 2.0, h: 0.75, fontSize: 21, bold: true, color: WHITE, valign: "middle" });
   s.addNotes("Dato de dirección: hoy Mariel cubre sola la decoración. En temporada alta trabaja de 3 a. m. a 9 p. m., algunos clientes dan horarios cortos para decorar y a veces no se completa, y no se están atendiendo todos los comedores. Por eso se suma la decoradora junior.");
 }
 
-puesto(4, "Octubre", "Decoración junior.", "Más manos para eventos, montajes e instalaciones.",
+puesto(2, "Abril", "Decoración junior.", "Más manos para eventos, montajes e instalaciones.",
   "Hoy una sola persona cubre toda la decoración, con jornadas de hasta 18 horas en temporada alta.",
   ["Apoyar la decoración y el montaje de eventos.", "Preparar materiales antes de cada evento.", "Apoyar las instalaciones en sitio.", "Cuidar el inventario de materiales."],
   ["8 eventos", "Instalaciones", "9 de 10 a tiempo"], "cloud-008FA9.png",
-  "Puesto: decoradora junior, en Decoración y Montaje. Ingreso propuesto el 4 de octubre, ya con la oficina nueva; la vacante se publica el 3 de septiembre. Fechas por validar.");
+  "Puesto: decoradora junior, en Decoración y Montaje. Ingreso el 5 de abril, antes del Día del Niño y del Día de las Madres; la vacante se publica el 5 de marzo.");
 
+puesto(3, "Junio", "Producción audiovisual.", "Grabar, editar y producir, para que diseño se dedique a diseñar.",
+  "Hoy quien diseña también graba y edita. Las dos cosas se atrasan.",
+  ["Grabar videos de eventos y de empresas.", "Editar videos con música, textos y subtítulos.", "Preparar el equipo de grabación de cada evento.", "Entregar 2 videos al mes, a tiempo."],
+  ["24 videos", "8 eventos", "9 de 10 a tiempo"], "cloud-1E3442.png",
+  "Puesto: productor audiovisual. Ingreso previsto el 1 de junio; la vacante se publica el 16 de abril.");
+puesto(4, "Septiembre", "Software y web.", "Hacer crecer Celioh y las páginas web de los clientes.",
+  "Hoy Víctor, además de dirigir, da soporte a la página web. Celioh y las páginas de clientes necesitan a alguien de tiempo completo.",
+  ["Mejorar Celioh y corregir sus fallas.", "Hacer las páginas web de los clientes.", "Ayudar a vender Celioh a otras empresas.", "Cuidar que todo funcione bien en el celular."],
+  ["Celioh", "Páginas web", "Más servicios"], "cloud-B5DFEF.png",
+  "Puesto: desarrollador de software y web. Ingreso previsto el 1 de septiembre; la vacante se publica el 16 de julio.");
 // 24 · Oficina
 {
   const s = content("03 · Cómo lo hacemos", "03 · Oficina", "Nuestra propia oficina.", "Un lugar para trabajar juntos y recibir clientes. Nos mudamos en octubre.");
@@ -712,9 +712,9 @@ puesto(4, "Octubre", "Decoración junior.", "Más manos para eventos, montajes e
   const s = content("03 · Cómo lo hacemos", "03 · Calendario 2027", "El año de un vistazo.", "Lo más importante de cada trimestre.");
   const qs = [
     ["T1", "ENE – MAR", ["Barras y arco para KuNalé", "Registro de NEMBO y altas", "Llega la persona de ventas"], ACCENT],
-    ["T2", "ABR – JUN", ["Llega la persona de video", "Empezamos a buscar oficina", "Primera revisión de metas"], INK],
+    ["T2", "ABR – JUN", ["Decoración y video", "Empezamos a buscar oficina", "Primera revisión de metas"], INK],
     ["T3", "JUL – SEP", ["Elegimos oficina", "Llega quien programa", "Ajustamos metas"], GOLD],
-    ["T4", "OCT – DIC", ["Nos mudamos a la oficina", "Llega decoración junior", "Cierre y plan 2028"], CLOUD],
+    ["T4", "OCT – DIC", ["Nos mudamos a la oficina", "Plan para 2028", "Cierre del año"], CLOUD],
   ];
   const gap = 0.2, cw = (CW_ - 3 * gap) / 4;
   qs.forEach((q, i) => {
@@ -773,13 +773,15 @@ calDet("· febrero y marzo", "Febrero y marzo.", "Registramos empresa y marca, d
   ["12 feb", "Capacitación", "Primer curso o taller del año para todo el equipo.", "Alan", "Equipo"],
   ["26 feb", "Registro de NEMBO", "NEMBO queda registrada como empresa.", "Víctor", "Meta"],
   ["01 mar", "Llega: ventas", "Empieza la persona de ventas, ya dada de alta.", "Víctor", "Contratación"],
+  ["05 mar", "Vacante: decoración", "Publicamos el anuncio para la decoradora junior.", "Víctor", "Contratación"],
   ["12 mar", "Marca NEMBO", "Pedimos el registro de la marca. Puede tardar meses en salir.", "Víctor", "Meta"],
   ["15 mar", "Altas del equipo", "Damos de alta a los 6 chicos en el Seguro Social.", "Víctor", "Equipo"],
   ["19 mar", "Entrega: barra C2", "Instalamos la barra nueva del Comedor 2 de KuNalé.", "Alan", "Proyecto"],
   ["26 mar", "Entrega: barra C1 · parte 2", "Terminamos de restaurar la barra del Comedor 1.", "Alan", "Proyecto"],
   ["26 mar", "Caso de estudio 1", "Subimos al sitio web el arco o una barra, con fotos.", "Emilio", "Meta"],
 ], "Febrero y marzo. Fechas de registro y altas propuestas; confirmar con el contador.");
-calDet("· T2", "De abril a junio.", "Primera revisión de metas, llega la persona de video y buscamos oficina.", [
+calDet("· T2", "De abril a junio.", "Llegan decoración y video, revisamos metas y buscamos oficina.", [
+  ["05 abr", "Llega: decoración", "Empieza la decoradora junior, ya dada de alta.", "Víctor", "Contratación"],
   ["09 abr", "Revisión de 3 meses", "Vemos en el Excel si vamos bien con las metas.", "Víctor", "Revisión"],
   ["16 abr", "Vacante: video", "Publicamos el anuncio para buscar a la persona de video.", "Víctor", "Contratación"],
   ["14 may", "Buscar oficina", "Empezamos a visitar oficinas.", "Víctor", "Meta"],
@@ -792,12 +794,10 @@ calDet("· T3", "De julio a septiembre.", "Ajustamos metas, elegimos oficina y l
   ["30 jul", "Elegir oficina", "Escogemos la oficina y la apartamos.", "Víctor", "Meta"],
   ["13 ago", "Capacitación", "Segundo curso o taller del año para todo el equipo.", "Alan", "Equipo"],
   ["01 sep", "Llega: programador", "Empieza a trabajar la persona de software y web.", "Víctor", "Contratación"],
-  ["03 sep", "Vacante: decoración", "Publicamos el anuncio para la decoradora junior.", "Víctor", "Contratación"],
   ["24 sep", "Caso de estudio 3", "Subimos al sitio web otro trabajo terminado.", "Emilio", "Meta"],
 ], "Tercer trimestre.");
-calDet("· T4", "De octubre a diciembre.", "Nos mudamos, llega decoración y cerramos el año.", [
+calDet("· T4", "De octubre a diciembre.", "Nos mudamos, planeamos 2028 y cerramos el año.", [
   ["01 oct", "Mudanza", "Nos cambiamos a la oficina nueva.", "Víctor", "Meta"],
-  ["04 oct", "Llega: decoración", "Empieza la decoradora junior, ya dada de alta.", "Víctor", "Contratación"],
   ["08 oct", "Revisión de 9 meses", "Vemos si nos da tiempo de cumplir antes de que acabe el año.", "Víctor", "Revisión"],
   ["12 nov", "Plan para 2028", "Empezamos a pensar las metas del siguiente año.", "Víctor", "Meta"],
   ["03 dic", "Caso de estudio 4", "Subimos al sitio web el último caso del año.", "Emilio", "Meta"],

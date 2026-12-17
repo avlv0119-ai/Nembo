@@ -54,7 +54,7 @@ Office editable (PowerPoint, Word y Excel) + PDF. Entregas por partes, lo antes 
 - Víctor: soporte y mantenimiento de la página web.
 
 ## Puestos nuevos 2027
-Cuentas / ventas (mar) · Producción audiovisual (jun) · Software y web (sep) · Decoradora junior (oct, propuesta; justificación: hoy una sola persona decora, con jornadas de 3 a. m. a 9 p. m. en temporada alta, horarios cortos de clientes y comedores sin cubrir). Equipo al cierre: 11.
+Cuentas / ventas (mar) · Producción audiovisual (jun) · Software y web (sep) · Decoradora junior (abr: vacante 5 mar, ingreso 5 abr, antes de Día del Niño y de las Madres; justificación: hoy una sola persona decora, con jornadas de 3 a. m. a 9 p. m. en temporada alta, horarios cortos de clientes y comedores sin cubrir). Equipo al cierre: 11.
 
 ## Indicadores 2027
 Ingresos y clientes · Portafolio y ventas · Proyectos · Producción · Equipo. Yo propongo las metas y quedan marcadas como **por validar**. Las cifras que no tengo, como la facturación, quedan vacías.
