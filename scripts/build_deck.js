@@ -164,10 +164,10 @@ pres.addSection({ title: "Apertura" });
     ["Apertura", "1–5", ["full", "full", "half"]],
     ["01 · Dónde estamos", "6–11", ["full", "full", "half"]],
     ["02 · Hacia dónde vamos", "12–20", ["full", "full", "none"]],
-    ["03 · Cómo lo hacemos", "21–36", ["full", "full", "half"]],
-    ["04 · Dinero y riesgos", "37–40", ["half", "full", "none"]],
-    ["Decisiones", "41", ["half", "full", "none"]],
-    ["Cierre", "42–43", ["full", "full", "half"]],
+    ["03 · Cómo lo hacemos", "21–37", ["full", "full", "half"]],
+    ["04 · Dinero y riesgos", "38–41", ["half", "full", "none"]],
+    ["Decisiones", "42", ["half", "full", "none"]],
+    ["Cierre", "43–44", ["full", "full", "half"]],
   ];
   const cols = ["Equipo", "Socios", "Clientes"];
   const y0 = CT - 0.05, rowH = 0.44, cx = [7.4, 9.2, 11.0];
@@ -652,8 +652,32 @@ puesto(3, "Septiembre", "Software y web.", "Hacer crecer Celioh y las páginas w
   ["Mejorar Celioh y corregir sus fallas.", "Hacer las páginas web de los clientes.", "Ayudar a vender Celioh a otras empresas.", "Cuidar que todo funcione bien en el celular."],
   ["Celioh", "Páginas web", "Más servicios"], "cloud-B5DFEF.png",
   "Puesto: desarrollador de software y web. Ingreso previsto el 1 de septiembre; la vacante se publica el 16 de julio.");
+// Por qué decoración no puede esperar
+{
+  const s = content("03 · Cómo lo hacemos", "03 · Decoración", "Por qué decoración no puede esperar.", "Hoy toda la decoración depende de una sola persona. No alcanza.");
+  const facts = [
+    ["18 horas", "al día en temporada alta: de 3\u00a0a.\u00a0m. a 9\u00a0p.\u00a0m. No es sostenible.", GOLD],
+    ["Horarios cortos", "Algunos clientes dan poco tiempo para decorar. A veces no se completa.", ACCENT],
+    ["Faltan comedores", "Hoy no alcanzamos a decorar todos los comedores.", INK],
+  ];
+  const gap = 0.24, cw = (CW_ - 2 * gap) / 3, ch = 2.55;
+  facts.forEach((f, i) => {
+    const x = MX + i * (cw + gap);
+    card(s, x, CT, cw, ch, WHITE, f[0]);
+    dot(s, x + 0.4, CT + 0.45, 0.22, f[2]);
+    T(s, f[0], { x: x + 0.4, y: CT + 0.8, w: cw - 0.6, h: 0.7, fontFace: HEAD, fontSize: 26, valign: "middle" });
+    T(s, f[1], { x: x + 0.4, y: CT + 1.55, w: cw - 0.8, h: 0.9, fontSize: 15, color: INK2 });
+  });
+  const y2 = CT + ch + 0.22;
+  card(s, MX, y2, CW_, CB - y2, INK, "Con una segunda persona", { type: "none" });
+  cloud(s, "cloud-B5DFEF.png", MX + 0.4, y2 + 0.38, 0.95);
+  mono(s, "CON UNA SEGUNDA PERSONA", { x: MX + 1.65, y: y2 + 0.28, w: 6, h: 0.3, color: CLOUD });
+  T(s, "Jornadas sanas, decoraciones completas y más comedores atendidos.", { x: MX + 1.65, y: y2 + 0.6, w: CW_ - 2.0, h: 0.75, fontSize: 21, bold: true, color: WHITE, valign: "middle" });
+  s.addNotes("Dato de dirección: hoy Mariel cubre sola la decoración. En temporada alta trabaja de 3 a. m. a 9 p. m., algunos clientes dan horarios cortos para decorar y a veces no se completa, y no se están atendiendo todos los comedores. Por eso se suma la decoradora junior.");
+}
+
 puesto(4, "Octubre", "Decoración junior.", "Más manos para eventos, montajes e instalaciones.",
-  "Los eventos y los proyectos como los comedores de KuNalé crecen. Decoración y montaje necesita refuerzo.",
+  "Hoy una sola persona cubre toda la decoración, con jornadas de hasta 18 horas en temporada alta.",
   ["Apoyar la decoración y el montaje de eventos.", "Preparar materiales antes de cada evento.", "Apoyar las instalaciones en sitio.", "Cuidar el inventario de materiales."],
   ["8 eventos", "Instalaciones", "9 de 10 a tiempo"], "cloud-008FA9.png",
   "Puesto: decoradora junior, en Decoración y Montaje. Ingreso propuesto el 4 de octubre, ya con la oficina nueva; la vacante se publica el 3 de septiembre. Fechas por validar.");
