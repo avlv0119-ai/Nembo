@@ -139,8 +139,8 @@ inds = [
      "Montserrat Hernández", "Propuesta: 2 al mes, con apoyo de producción audiovisual desde junio."),
     ("Producción", "Entregas a tiempo", "%", "Mayor", "Promedio", None, 0.9,
      "Alan Soria", "Proyectos entregados en la fecha acordada ÷ proyectos entregados."),
-    ("Equipo", "Contrataciones del plan", "personas", "Mayor", "Suma", 0, 3,
-     "Víctor Leal", "Cuentas / ventas, producción audiovisual, software y web. Ver hoja Equipo."),
+    ("Equipo", "Contrataciones del plan", "personas", "Mayor", "Suma", 0, 4,
+     "Víctor Leal", "Cuentas / ventas, producción audiovisual, software y web, y decoración junior. Ver hoja Equipo."),
     ("Equipo", "Plantilla al cierre", "personas", "Mayor", "Último", 7, "={P}+{CONTR}",
      "Víctor Leal", "Partida: 7 personas en la prenómina de Celioh. Meta = plantilla actual + contrataciones."),
     ("Equipo", "Horas de capacitación por persona", "horas", "Mayor", "Suma", None, 20,
@@ -153,8 +153,8 @@ inds = [
      "Víctor Leal", "Elegir contador el 29 ene y registrar a NEMBO el 26 feb (fechas propuestas)."),
     ("Equipo", "Registro de la marca NEMBO solicitado", "solicitud", "Mayor", "Último", 0, 1,
      "Víctor Leal", "Revisar que el nombre esté libre (29 ene) y pedir el registro el 12 mar, ya con la empresa registrada. El trámite puede tardar varios meses."),
-    ("Equipo", "Personas dadas de alta en el Seguro Social", "personas", "Mayor", "Último", 0, 9,
-     "Víctor Leal", "Los 6 chicos antes del 15 mar, más las 3 contrataciones desde su primer día. Dato de dirección: hoy no están dados de alta."),
+    ("Equipo", "Personas dadas de alta en el Seguro Social", "personas", "Mayor", "Último", 0, 10,
+     "Víctor Leal", "Los 6 chicos antes del 15 mar, más las 4 contrataciones desde su primer día. Dato de dirección: hoy no están dados de alta."),
     ("Equipo", "Oficina propia", "oficina", "Mayor", "Último", 0, 1,
      "Víctor Leal", "Buscar en mayo, elegir en julio y mudarnos el 1 de octubre (fechas propuestas)."),
 ]
@@ -261,8 +261,10 @@ hitos = [
     (D(2027, 7, 30), "Elegir y apartar la oficina", "Meta", "Víctor Leal"),
     (D(2027, 8, 13), "Capacitación de equipo · 2º semestre", "Equipo", "Alan Soria"),
     (D(2027, 9, 1), "Ingreso: software y web", "Contratación", "Víctor Leal"),
+    (D(2027, 9, 3), "Publicar vacante: decoración junior", "Contratación", "Víctor Leal"),
     (D(2027, 9, 24), "Publicar caso de estudio 3 en el sitio", "Meta", "Emilio de los Santos"),
     (D(2027, 10, 1), "Mudanza a la oficina nueva", "Meta", "Víctor Leal"),
+    (D(2027, 10, 4), "Ingreso: decoración junior", "Contratación", "Víctor Leal"),
     (D(2027, 10, 8), "Revisión de indicadores T3", "Revisión", "Víctor Leal"),
     (D(2027, 11, 12), "Planeación 2028", "Meta", "Víctor Leal"),
     (D(2027, 12, 3), "Publicar caso de estudio 4 en el sitio", "Meta", "Emilio de los Santos"),
@@ -325,6 +327,7 @@ team = [
     ("Por contratar", "Ejecutivo de cuentas / ventas", "Cuentas y Ventas", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: ejecutivo de cuentas / ventas')}", "—"),
     ("Por contratar", "Productor audiovisual", "Diseño Gráfico, Video y Redes", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: producción audiovisual')}", "—"),
     ("Por contratar", "Desarrollador de software y web", "Software y Web", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: software y web')}", "—"),
+    ("Por contratar", "Decoradora junior", "Decoración y Montaje", "Víctor Alfonso Leal Vélez", "Vacante 2027", f"='Calendario 2027'!B{hito_row('Ingreso: decoración junior')}", "—"),
 ]
 for i, row in enumerate(team):
     r = 7 + i
@@ -337,10 +340,10 @@ for i, row in enumerate(team):
         ws.cell(r, 7).number_format = "[$-080A]dd mmm yyyy"
         ws.cell(r, 7).font = Font(name=BODY, size=10, color="008000")
     ws.row_dimensions[r].height = 24
-ws.conditional_formatting.add("F7:F16", CellIsRule(operator="equal", formula=['"Vacante 2027"'], fill=fill(ACC_SOFT), font=Font(name=BODY, bold=True, color="005E70")))
+ws.conditional_formatting.add("F7:F17", CellIsRule(operator="equal", formula=['"Vacante 2027"'], fill=fill(ACC_SOFT), font=Font(name=BODY, bold=True, color="005E70")))
 ws.cell(18, 2, "RESUMEN").font = f(9, True, ACCENT, MONO)
-for k, (lab, fm) in enumerate([("Equipo actual", '=COUNTIF(F7:F16,"Actual")'),
-                                ("Vacantes 2027", '=COUNTIF(F7:F16,"Vacante 2027")'),
+for k, (lab, fm) in enumerate([("Equipo actual", '=COUNTIF(F7:F17,"Actual")'),
+                                ("Vacantes 2027", '=COUNTIF(F7:F17,"Vacante 2027")'),
                                 ("Plantilla meta al cierre 2027", "=C19+C20")]):
     ws.cell(19 + k, 2, lab).font = f(10, True)
     c = ws.cell(19 + k, 3, fm); c.font = f(14, True, INK, DISPLAY); c.alignment = Alignment(horizontal="left", indent=1)
@@ -364,7 +367,8 @@ for k, w in zip("BCDE", [34, 13, 12, 14]): ws.column_dimensions[k].width = w
 ws.column_dimensions["R"].width = 14
 gastos = [
     ("Sueldo · persona de ventas", "Mensual", 3), ("Sueldo · persona de video", "Mensual", 6),
-    ("Sueldo · persona que programa", "Mensual", 9), ("Seguro Social del equipo", "Mensual", 3),
+    ("Sueldo · persona que programa", "Mensual", 9), ("Sueldo · decoradora junior", "Mensual", 10),
+    ("Seguro Social del equipo", "Mensual", 3),
     ("Contador", "Mensual", 1), ("Registro de la empresa", "Una vez", 2), ("Registro de la marca", "Una vez", 3),
     ("Renta de la oficina", "Mensual", 10), ("Mudanza y muebles", "Una vez", 10),
     ("Capacitación · 1er semestre", "Una vez", 2), ("Capacitación · 2º semestre", "Una vez", 8),

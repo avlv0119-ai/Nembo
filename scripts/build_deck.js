@@ -164,10 +164,10 @@ pres.addSection({ title: "Apertura" });
     ["Apertura", "1–5", ["full", "full", "half"]],
     ["01 · Dónde estamos", "6–11", ["full", "full", "half"]],
     ["02 · Hacia dónde vamos", "12–20", ["full", "full", "none"]],
-    ["03 · Cómo lo hacemos", "21–35", ["full", "full", "half"]],
-    ["04 · Dinero y riesgos", "36–39", ["half", "full", "none"]],
-    ["Decisiones", "40", ["half", "full", "none"]],
-    ["Cierre", "41–42", ["full", "full", "half"]],
+    ["03 · Cómo lo hacemos", "21–36", ["full", "full", "half"]],
+    ["04 · Dinero y riesgos", "37–40", ["half", "full", "none"]],
+    ["Decisiones", "41", ["half", "full", "none"]],
+    ["Cierre", "42–43", ["full", "full", "half"]],
   ];
   const cols = ["Equipo", "Socios", "Clientes"];
   const y0 = CT - 0.05, rowH = 0.44, cx = [7.4, 9.2, 11.0];
@@ -203,7 +203,7 @@ pres.addSection({ title: "Apertura" });
   const items = [
     ["14", "empresas directas", "Más clientes", "Hoy trabajamos directo con 8. Vamos por 14, sin soltar a los clientes de KuNalé.", ACCENT],
     ["700", "diseños en el año", "Más y a tiempo", "Además: 24 videos, 8 eventos y los comedores de KuNalé listos en marzo.", WHITE],
-    ["10", "personas en el equipo", "Más equipo", "Hoy somos 7. Sumamos 3, todos dados de alta y con NEMBO registrada.", INK],
+    ["11", "personas en el equipo", "Más equipo", "Hoy somos 7. Sumamos 4, todos dados de alta y con NEMBO registrada.", INK],
   ];
   const cw = (CW_ - 0.48) / 3, ch = CB - CT;
   items.forEach((it, i) => {
@@ -398,8 +398,8 @@ metaSlide("02 · Metas · 2 de 7", "Meta 2: más trabajo, a tiempo.", "Producir 
 "Producción. Los menús son trabajo fijo: de 23 a 26 cada semana (unos 1,200 al año). Los 700 diseños no incluyen los menús.");
 
 metaSlide("02 · Metas · 3 de 7", "Meta 3: un equipo más fuerte.", "Más manos, mejor preparadas, con asistencia registrada y oficina propia.", GOLD, [
-  ["Personas nuevas", "Contratamos 3: una en marzo, otra en junio y otra en septiembre.", "0", "3"],
-  ["Equipo total", "Cuántas personas trabajan en NEMBO al cerrar el año.", "7", "10"],
+  ["Personas nuevas", "Cuatro: en marzo, junio, septiembre y octubre.", "0", "4"],
+  ["Equipo total", "Cuántas personas trabajan en NEMBO al cerrar el año.", "7", "11"],
   ["Capacitación", "Horas de cursos o talleres para cada persona en el año.", "—", "20 h"],
   ["Asistencia en Celioh", "De cada 100 días de trabajo, en cuántos checamos entrada.", "0", "95"],
   ["Oficina propia", "Un lugar nuestro para trabajar. Nos mudamos en octubre.", "0", "1"],
@@ -484,7 +484,7 @@ metaSlide("02 · Metas · 4 de 7", "Meta 4: que nos conozcan.", "Mostrar el trab
   const s = content("02 · Hacia dónde vamos", "02 · Metas · 6 de 7", "Meta 6: NEMBO en regla.", "Empresa y marca registradas. Todo el equipo, dado de alta.");
   const parts = [
     ["Empresa y marca", "Para existir ante la ley y proteger el nombre.", [["29 ENE", "Elegir contador y revisar que el nombre esté libre."], ["26 FEB", "Registrar a NEMBO como empresa."], ["12 MAR", "Pedir el registro de la marca NEMBO."]], ACCENT],
-    ["Dar de alta a los chicos", "Para que todos tengan Seguro Social.", [["01 MAR", "La persona de ventas entra ya dada de alta."], ["15 MAR", "Dar de alta a los 6 chicos del equipo."], ["JUN Y SEP", "Los que lleguen, dados de alta desde su primer día."]], INK],
+    ["Dar de alta a los chicos", "Para que todos tengan Seguro Social.", [["01 MAR", "La persona de ventas entra ya dada de alta."], ["15 MAR", "Dar de alta a los 6 chicos del equipo."], ["JUN A OCT", "Los que lleguen, dados de alta desde su primer día."]], INK],
   ];
   const gap = 0.24, cw = (CW_ - gap) / 2, ch = CB - CT - 0.45;
   parts.forEach((p, i) => {
@@ -515,19 +515,19 @@ metaSlide("02 · Metas · 7 de 7", "Meta 7: cuentas claras.", "Cada peso que ent
 
 // 19 · Gráfica
 {
-  const s = content("02 · Hacia dónde vamos", "02 · El equipo crece", "De 7 a 10 personas.", "Una incorporación por trimestre, en el orden que más impacto tiene.");
-  s.addChart(pres.charts.BAR, [{ name: "Personas en el equipo", labels: ["Hoy", "Marzo", "Junio", "Septiembre", "Diciembre"], values: [7, 8, 9, 10, 10] }], {
+  const s = content("02 · Hacia dónde vamos", "02 · El equipo crece", "De 7 a 11 personas.", "Una incorporación por trimestre, en el orden que más impacto tiene.");
+  s.addChart(pres.charts.BAR, [{ name: "Personas en el equipo", labels: ["Hoy", "Marzo", "Junio", "Septiembre", "Octubre"], values: [7, 8, 9, 10, 11] }], {
     x: MX, y: CT, w: 7.2, h: CB - CT, barDir: "col", barGapWidthPct: 50,
-    chartColors: [HEX.ink, HEX.accent, HEX.accent, HEX.accent, HEX.ink2],
+    chartColors: [HEX.ink, HEX.accent, HEX.accent, HEX.accent, HEX.accent],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontFace: "+mn-lt", dataLabelFontSize: 18, dataLabelColor: HEX.ink, dataLabelFontBold: true,
     catAxisLabelFontFace: "+mn-lt", catAxisLabelFontSize: 14, catAxisLabelColor: HEX.ink2, catAxisLineShow: false,
-    valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 11, valGridLine: { style: "none" }, catGridLine: { style: "none" },
+    valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 12, valGridLine: { style: "none" }, catGridLine: { style: "none" },
     showLegend: false, showTitle: false, objectName: "Gráfica: personas en el equipo",
   });
   const x = 8.4, w = W - MX - x;
-  const steps = [["MAR", "Ventas y clientes", "Para conseguir más clientes."], ["JUN", "Video", "Para hacer 24 videos y 8 eventos."], ["SEP", "Programación", "Para Celioh y las páginas web."]];
+  const steps = [["MAR", "Ventas y clientes", "Para conseguir más clientes."], ["JUN", "Video", "Para hacer 24 videos y 8 eventos."], ["SEP", "Programación", "Para Celioh y las páginas web."], ["OCT", "Decoración junior", "Para eventos, montajes e instalaciones."]];
   steps.forEach((st, i) => {
-    const y = CT + 0.1 + i * 1.35;
+    const y = CT + 0.05 + i * 1.06;
     pill(s, x, y + 0.04, st[0], ASOFT, TEAL_DK, 0.75);
     T(s, st[1], { x: x + 0.95, y, w: w - 0.95, h: 0.45, fontFace: HEAD, fontSize: 22 });
     T(s, st[2], { x: x + 0.95, y: y + 0.5, w: w - 0.95, h: 0.4, fontSize: 15, color: INK2 });
@@ -550,7 +550,7 @@ divider("03 · Cómo lo hacemos", "03", "Cómo lo hacemos.", "Equipo, puestos nu
   const cols = [
     ["Diseño Industrial", [["Alan Eliud Soria", "Gerente del área", "lead"], ["Fernando Ayala", "Diseñador industrial"], ["Ricardo López", "Diseñador industrial junior"]]],
     ["Diseño Gráfico, Video y Redes", [["Montserrat Hernández García", "Diseño gráfico y edición de video"], ["Emilio de los Santos Robledo", "Diseño gráfico y redes sociales"], ["Productor audiovisual", "Llega en junio", "new"]]],
-    ["Decoración y Montaje", [["Mariel Garza Ramos", "Decoración y montaje"]]],
+    ["Decoración y Montaje", [["Mariel Garza Ramos", "Decoración y montaje"], ["Decoradora junior", "Llega en octubre", "new"]]],
     ["Cuentas y Ventas", [["Ejecutivo de cuentas", "Llega en marzo", "new"]]],
     ["Software y Web", [["Desarrollador", "Llega en septiembre", "new"]]],
   ];
@@ -610,7 +610,7 @@ divider("03 · Cómo lo hacemos", "03", "Cómo lo hacemos.", "Equipo, puestos nu
 
 // 19–21 · Un puesto por lámina
 const puesto = (n, mes, title, lead, why, tasks, metas, cloudFile, notes) => {
-  const s = content("03 · Cómo lo hacemos", "03 · Puesto nuevo " + n + " de 3", title, lead);
+  const s = content("03 · Cómo lo hacemos", "03 · Puesto nuevo " + n + " de 4", title, lead);
   const lw = 4.3;
   card(s, MX, CT, lw, CB - CT, INK, "Ficha", { type: "none" });
   cloud(s, cloudFile, MX + 0.4, CT + 0.4, 1.1);
@@ -652,6 +652,11 @@ puesto(3, "Septiembre", "Software y web.", "Hacer crecer Celioh y las páginas w
   ["Mejorar Celioh y corregir sus fallas.", "Hacer las páginas web de los clientes.", "Ayudar a vender Celioh a otras empresas.", "Cuidar que todo funcione bien en el celular."],
   ["Celioh", "Páginas web", "Más servicios"], "cloud-B5DFEF.png",
   "Puesto: desarrollador de software y web. Ingreso previsto el 1 de septiembre; la vacante se publica el 16 de julio.");
+puesto(4, "Octubre", "Decoración junior.", "Más manos para eventos, montajes e instalaciones.",
+  "Los eventos y los proyectos como los comedores de KuNalé crecen. Decoración y montaje necesita refuerzo.",
+  ["Apoyar la decoración y el montaje de eventos.", "Preparar materiales antes de cada evento.", "Apoyar las instalaciones en sitio.", "Cuidar el inventario de materiales."],
+  ["8 eventos", "Instalaciones", "9 de 10 a tiempo"], "cloud-008FA9.png",
+  "Puesto: decoradora junior, en Decoración y Montaje. Ingreso propuesto el 4 de octubre, ya con la oficina nueva; la vacante se publica el 3 de septiembre. Fechas por validar.");
 
 // 24 · Oficina
 {
@@ -667,7 +672,7 @@ puesto(3, "Septiembre", "Software y web.", "Hacer crecer Celioh y las páginas w
   });
   const y2 = CT + 2.55;
   mono(s, "QUÉ DEBE TENER · PROPUESTA", { x: MX, y: y2, w: 6, h: 0.3 });
-  const needs = ["Lugar para 10 personas", "Taller para armar y montar", "Sala para recibir clientes", "Bodega para materiales"];
+  const needs = ["Lugar para 11 personas", "Taller para armar y montar", "Sala para recibir clientes", "Bodega para materiales"];
   const nw = (CW_ - 3 * gap) / 4;
   needs.forEach((t, i) => {
     const x = MX + i * (nw + gap);
@@ -685,7 +690,7 @@ puesto(3, "Septiembre", "Software y web.", "Hacer crecer Celioh y las páginas w
     ["T1", "ENE – MAR", ["Barras y arco para KuNalé", "Registro de NEMBO y altas", "Llega la persona de ventas"], ACCENT],
     ["T2", "ABR – JUN", ["Llega la persona de video", "Empezamos a buscar oficina", "Primera revisión de metas"], INK],
     ["T3", "JUL – SEP", ["Elegimos oficina", "Llega quien programa", "Ajustamos metas"], GOLD],
-    ["T4", "OCT – DIC", ["Nos mudamos a la oficina", "Plan para 2028", "Cierre del año"], CLOUD],
+    ["T4", "OCT – DIC", ["Nos mudamos a la oficina", "Llega decoración junior", "Cierre y plan 2028"], CLOUD],
   ];
   const gap = 0.2, cw = (CW_ - 3 * gap) / 4;
   qs.forEach((q, i) => {
@@ -763,10 +768,12 @@ calDet("· T3", "De julio a septiembre.", "Ajustamos metas, elegimos oficina y l
   ["30 jul", "Elegir oficina", "Escogemos la oficina y la apartamos.", "Víctor", "Meta"],
   ["13 ago", "Capacitación", "Segundo curso o taller del año para todo el equipo.", "Alan", "Equipo"],
   ["01 sep", "Llega: programador", "Empieza a trabajar la persona de software y web.", "Víctor", "Contratación"],
+  ["03 sep", "Vacante: decoración", "Publicamos el anuncio para la decoradora junior.", "Víctor", "Contratación"],
   ["24 sep", "Caso de estudio 3", "Subimos al sitio web otro trabajo terminado.", "Emilio", "Meta"],
 ], "Tercer trimestre.");
-calDet("· T4", "De octubre a diciembre.", "Nos mudamos, planeamos 2028 y cerramos el año.", [
+calDet("· T4", "De octubre a diciembre.", "Nos mudamos, llega decoración y cerramos el año.", [
   ["01 oct", "Mudanza", "Nos cambiamos a la oficina nueva.", "Víctor", "Meta"],
+  ["04 oct", "Llega: decoración", "Empieza la decoradora junior, ya dada de alta.", "Víctor", "Contratación"],
   ["08 oct", "Revisión de 9 meses", "Vemos si nos da tiempo de cumplir antes de que acabe el año.", "Víctor", "Revisión"],
   ["12 nov", "Plan para 2028", "Empezamos a pensar las metas del siguiente año.", "Víctor", "Meta"],
   ["03 dic", "Caso de estudio 4", "Subimos al sitio web el último caso del año.", "Emilio", "Meta"],
@@ -839,11 +846,11 @@ divider("04 · Dinero y riesgos", "04", "Dinero y riesgos.", "Costos por investi
 {
   const s = content("04 · Dinero y riesgos", "04 · Costos", "Costos que vamos a investigar.", "Antes de gastar, sabemos cuánto cuesta. Sin adivinar.");
   const groups = [
-    ["Personas", ACCENT, ["Sueldo: ventas", "Sueldo: video", "Sueldo: programación", "Seguro Social del equipo"]],
+    ["Personas", ACCENT, ["Sueldo: ventas", "Sueldo: video", "Sueldo: programación", "Sueldo: decoración", "Seguro Social del equipo"]],
     ["Trámites", GOLD, ["Contador", "Registro de la empresa", "Registro de la marca"]],
     ["Oficina y equipo", INK, ["Renta de la oficina", "Mudanza y muebles", "Capacitación"]],
   ];
-  const gap = 0.2, cw = (CW_ - 2 * gap) / 3, ch = 2.2;
+  const gap = 0.2, cw = (CW_ - 2 * gap) / 3, ch = 2.5;
   groups.forEach((g, i) => {
     const x = MX + i * (cw + gap);
     card(s, x, CT, cw, ch, WHITE, "Costos " + g[0]);
@@ -857,7 +864,7 @@ divider("04 · Dinero y riesgos", "04", "Dinero y riesgos.", "Costos por investi
   const y2 = CT + ch + 0.2, h2 = CB - y2;
   card(s, MX, y2, CW_, h2, INK, "Cuándo lo sabremos", { type: "none" });
   mono(s, "CUÁNDO LO SABREMOS", { x: MX + 0.35, y: y2 + 0.22, w: 5, h: 0.3, color: CLOUD });
-  const when = [["ENERO", "El contador nos dice cuánto cuestan los trámites, el Seguro Social y su servicio."], ["ANTES DE CADA VACANTE", "Investigamos cuánto se paga en Monterrey por cada puesto."], ["MAYO", "Al buscar oficina, comparamos rentas, mudanza y muebles."]];
+  const when = [["ENERO", "El contador nos dice cuánto cuestan los trámites y el Seguro Social."], ["ANTES DE CADA VACANTE", "Investigamos cuánto se paga en Monterrey por cada puesto."], ["MAYO", "Al buscar oficina, comparamos rentas, mudanza y muebles."]];
   const ww = (CW_ - 0.7 - 2 * 0.3) / 3;
   when.forEach((w2, i) => {
     const x = MX + 0.35 + i * (ww + 0.3);
@@ -923,7 +930,7 @@ pres.addSection({ title: "Cierre" });
   const d = [
     ["¿Estamos de acuerdo con las metas?", "Revisar las metas y cambiar las que no nos convenzan.", "Socios y dirección"],
     ["¿Cuánto ganamos en 2026?", "El contador lo calcula en enero. Sin ese número no decidimos gastos.", "Dirección"],
-    ["¿Contratamos a las 3 personas?", "Aprobar los puestos y cuánto se les va a pagar.", "Socios"],
+    ["¿Contratamos a las 4 personas?", "Aprobar los puestos y cuánto se les va a pagar.", "Socios"],
     ["¿Cuánto pagamos de oficina?", "Definir renta y zona antes de empezar a buscar en mayo.", "Socios"],
     ["¿Qué aporta y decide cada socio?", "Dejar claro el papel de cada socio en 2027.", "Socios"],
     ["¿Arrancamos el 11 de enero?", "Confirmar la fecha y que todos checan en Celioh desde el 15.", "Dirección y equipo"],
@@ -949,7 +956,7 @@ pres.addSection({ title: "Cierre" });
     "Terminar los comedores de KuNalé antes de abril.",
     "700 diseños, 24 videos y los menús de cada semana.",
     "Registrar empresa y marca, y dar de alta a todos.",
-    "Contratar a 3, tener oficina y checar en Celioh.",
+    "Contratar a 4, tener oficina y checar en Celioh.",
     "Llevar control de cada peso que entra y sale.",
   ];
   const lw = 7.6, rh = (CB - CT) / ideas.length;
